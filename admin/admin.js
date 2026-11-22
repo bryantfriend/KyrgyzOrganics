@@ -17,6 +17,7 @@ import { BusinessAccountsTab } from './tabs/BusinessAccountsTab.js?v=3.18';
 import { AuditTab } from './tabs/AuditTab.js?v=3.32-audit-counts';
 import { AnalyticsTab } from './tabs/AnalyticsTab.js?v=3.31-costguard';
 import { CampaignsTab } from './tabs/CampaignsTab.js?v=2.1';
+import { NewsletterTab, canManageNewsletter } from './tabs/NewsletterTab.js';
 import { StoresTab } from './tabs/StoresTab.js?v=3.32-audit-counts';
 import { GamesTab } from './tabs/HamsterGameTab.js?v=2.2';
 import { getStorePublicUrl } from './storefront-link.js?v=1.0';
@@ -126,6 +127,8 @@ class AdminApp {
     this.overviewRefreshBtn = document.getElementById('overviewRefreshBtn');
 
     this.userProfile = null;
+    this.newsletterAccess = false;
+    this.newsletterNav = document.querySelector('[data-tab="newsletter"]');
     this.isSuperAdmin = false;
     this.companiesCache = [];
     this.currentStore = null;
@@ -206,6 +209,12 @@ class AdminApp {
           const profile = await getUserProfile(user.uid);
           if (!isCurrentSession()) return;
           const isLegacyAdmin = !profile;
+          this.newsletterAccess = false;
+          if (profile) {
+            const tokenResult = await user.getIdTokenResult().catch(() => null);
+            if (!isCurrentSession()) return;
+            this.newsletterAccess = !!tokenResult && canManageNewsletter(profile, tokenResult.claims);
+          }
           const role = profile?.role || 'admin';
           const companyId = profile?.companyId || COMPANY_ID;
 
@@ -377,6 +386,7 @@ class AdminApp {
       // Invalidation is read-free, including tabs that have never been opened.
       Object.values(this.tabs).forEach((tab) => tab.markStoreChanged());
       if (!this.tabsEnabled || !this.hasActiveSession()) return;
+      this.updateNewsletterNav();
       this.refreshHeaderContext();
       this.openTab(this.activeTabName);
     });
@@ -518,6 +528,8 @@ class AdminApp {
 
   pauseLiveTabs(message = 'Session reconnecting...') {
     this.tabsEnabled = false;
+    this.newsletterAccess = false;
+    if (this.newsletterNav) this.newsletterNav.hidden = true;
     Object.values(this.tabs).forEach((tab) => {
       tab.hide();
       // Auth recovery may be followed by another user/store. Reload context on
@@ -624,6 +636,7 @@ class AdminApp {
 
   applyRoleUi() {
     const showSuperAdmin = !!this.isSuperAdmin;
+    this.updateNewsletterNav();
 
     if (this.selectStoreBtn) {
       this.selectStoreBtn.style.display = showSuperAdmin ? '' : 'none';
@@ -656,6 +669,10 @@ class AdminApp {
     const snap = await getDocs(q);
     this.companiesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
     this.renderStoreSwitchList();
+  }
+
+  updateNewsletterNav() {
+    if (this.newsletterNav) this.newsletterNav.hidden = !this.newsletterAccess || getSelectedCompanyId() !== COMPANY_ID;
   }
 
   getCompanyDisplayName(companyId) {
@@ -789,6 +806,7 @@ class AdminApp {
     this.tabs['audit'] = new AuditTab();
     this.tabs['analytics'] = new AnalyticsTab();
     this.tabs['campaigns'] = new CampaignsTab();
+    this.tabs['newsletter'] = new NewsletterTab();
     this.tabs['stores'] = new StoresTab();
     this.tabs['games'] = new GamesTab();
 
@@ -807,6 +825,11 @@ class AdminApp {
 
   openTab(tabName, sourceButton = null) {
     if (!tabName || !this.tabsEnabled || !this.hasActiveSession()) return;
+
+    if (tabName === 'newsletter' && (!this.newsletterAccess || getSelectedCompanyId() !== COMPANY_ID)) {
+      this.openTab('overview');
+      return;
+    }
 
     if (!this.isSuperAdmin && PLATFORM_TABS.has(tabName)) {
       this.openTab('overview');
@@ -862,6 +885,7 @@ class AdminApp {
       audit: 'Audit Logs',
       analytics: 'Analytics',
       campaigns: 'Campaigns',
+      newsletter: 'Newsletter subscribers',
       games: 'Games'
     };
     document.title = `${titles[tabName] || 'Admin'} | Oako Admin`;

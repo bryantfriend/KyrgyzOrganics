@@ -2,7 +2,7 @@ import { db, storage, functions, httpsCallable, auth } from './firebase-config.j
 import { collection, doc, getDoc, addDoc, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { $, $$, t, loc, setupLanguage, initMobileMenu } from './common.js';
+import { $, $$, t, loc, currentLang, setupLanguage, initMobileMenu } from './common.js';
 import { buildCollectionPageUrl, buildProductPageUrl, getDisplayPrice, getDisplayPriceType } from './product-utils.js';
 import {
     getProductExternalLinkCtaLabel,
@@ -13,6 +13,7 @@ import { trackProductExternalLinkClickIntent } from './product-external-links.se
 import { COMPANY_ID, getCurrentCompanyId, initCompanyFromLocation } from './company-config.js?v=2.12.2';
 import { getCheckoutSettingsDocId, getInventoryDocId } from './firestore-paths.js';
 import { loadStoreConfig } from './storefront/store-loader.js';
+import { setupNewsletterSignup } from './storefront/newsletter-signup.js';
 import { catalogueRepository } from './storefront/catalogue-repository.js';
 import { applyStoreTheme } from './storefront/theme-engine.js';
 import { getFallbackStoreConfig } from './storefront/defaults/default-store-config.js';
@@ -446,6 +447,10 @@ async function init() {
         initMobileMenu();
         applyStoreLinks();
         setupCustomerAccount();
+        const newsletter = $('newsletter');
+        if (newsletter && getCurrentCompanyId() === COMPANY_ID && !isPreviewMode()) {
+            setupNewsletterSignup(newsletter, currentLang, httpsCallable(functions, 'subscribeNewsletter'));
+        }
 
         // Special handling for Mobile Categories Toggle on Home
         const mobCatBtn = document.getElementById('mobCategories');

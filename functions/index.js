@@ -6,6 +6,7 @@ admin.initializeApp();
 
 const db = admin.firestore();
 Object.assign(exports, require('./hamster-game')({db, functions, admin}));
+Object.assign(exports, require('./newsletter')({ db, functions, admin }));
 const FieldValue = admin.firestore.FieldValue;
 const Timestamp = admin.firestore.Timestamp;
 const COMPANY_ID = "kyrgyz-organics";

@@ -89,6 +89,7 @@
         <div class="sidebar-group-label">Website & Growth</div>
         <button class="nav-btn" data-tab="banners"><span class="nav-icon">▧</span><span class="nav-label">Banners</span></button>
         <button class="nav-btn" data-tab="campaigns"><span class="nav-icon">✦</span><span class="nav-label">Campaigns</span></button>
+        <button class="nav-btn" data-tab="newsletter" hidden><span class="nav-icon" aria-hidden="true">✉</span><span class="nav-label">Newsletter subscribers</span></button>
         <button class="nav-btn" data-tab="games"><span class="nav-icon">◎</span><span class="nav-label">Games</span></button>
       </div>
     </nav>
@@ -2416,6 +2417,37 @@
       </div>
     </section>
 
+    <section id="newsletter" class="tab-content" style="display:none;" aria-labelledby="newsletterHeading">
+      <div class="admin-card">
+        <div class="card-heading-row" style="flex-wrap:wrap">
+          <div>
+            <h2 id="newsletterHeading">Newsletter subscribers</h2>
+            <p>The CSV contains subscribed email addresses. Import it into the same audience each time. When you unsubscribe someone here, unsubscribe them in your email service too.</p>
+          </div>
+          <div class="people-row-actions">
+            <button type="button" class="btn-secondary" id="newsletterRefresh">Refresh</button>
+            <button type="button" class="btn-primary" id="newsletterExport" disabled>Export email CSV</button>
+          </div>
+        </div>
+        <p id="newsletterStatus" role="status"></p>
+        <details id="newsletterManual" hidden>
+          <summary id="newsletterManualSummary"></summary>
+          <p>These addresses begin with a character that spreadsheets can interpret as a formula. Enter them directly in your email service.</p>
+          <ul id="newsletterManualEmails"></ul>
+        </details>
+        <div class="people-table-wrap" id="newsletterTable" hidden>
+          <table class="people-table" aria-labelledby="newsletterHeading">
+            <thead><tr>
+              <th scope="col">Email</th><th scope="col">Phone</th><th scope="col">Email status</th>
+              <th scope="col">Signed up</th><th scope="col">Language</th><th scope="col">Action</th>
+            </tr></thead>
+            <tbody id="newsletterRows"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn-secondary" id="newsletterMore" hidden>Load more subscribers</button>
+      </div>
+    </section>
+
     <!-- GAMES -->
     <section id="games" class="tab-content" style="display:none;">
       <div id="gamesRoot"></div>
@@ -2449,7 +2481,7 @@
     <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="/admin/admin.js?v=3.32-audit-counts"></script>
+  <script type="module" src="/admin/admin.js?v=3.32-audit-counts.newsletter-1"></script>
   <script type="module">
     // One-time migration runner: only loads when explicitly requested via URL flag.
     // Example: /admin/admin.html?runCompanyIdMigration=true

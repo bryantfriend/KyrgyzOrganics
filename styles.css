@@ -1155,6 +1155,68 @@ body.has-sticky-cart .footer {
     margin-top: var(--section-gap);
 }
 
+.newsletter-form {
+    flex: 1 1 22rem;
+    max-width: 30rem;
+    min-width: 0;
+}
+
+.newsletter-form h2 {
+    color: var(--color-text);
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.newsletter-form fieldset {
+    display: grid;
+    gap: 0.85rem;
+    min-width: 0;
+    border: 0;
+}
+
+.newsletter-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: 0.75rem;
+}
+
+.newsletter-fields input {
+    display: block;
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #818b82;
+    border-radius: 0.5rem;
+    font: inherit;
+    font-size: 1rem;
+}
+
+.newsletter-consent {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    cursor: pointer;
+}
+
+.newsletter-form button {
+    justify-self: start;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--button-radius);
+    background: #2f6b2f;
+    color: white;
+    font: inherit;
+    font-weight: 600;
+}
+
+.newsletter-form button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.newsletter-form [role="status"]:not(:empty) {
+    margin-top: 0.75rem;
+}
+
 .site-version {
     margin: 0.35rem 0 0;
     color: rgba(73, 80, 87, 0.72);
