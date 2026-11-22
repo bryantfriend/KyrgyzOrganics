@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OA Kyrgyz Organic · Подписка на рассылку</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css?v=2.15.6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=STIX+Two+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body { min-height: 100vh; background: #f8f4e9; }
+    .signup-page { max-width: 86rem; margin-inline: auto; }
+    .signup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      padding: 1.2rem clamp(1.3rem, 3vw, 3rem) .35rem;
+      color: #193d29;
+    }
+    .signup-brand {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font: 700 clamp(1.45rem, 3.5vw, 2.7rem)/1 'STIX Two Text', Georgia, serif;
+      letter-spacing: -.03em;
+    }
+    .signup-brand img { width: clamp(1.9rem, 4vw, 2.8rem); flex: none; }
+    .signup-language {
+      min-height: 2.6rem;
+      padding: .35rem .65rem;
+      border: 1px solid #63715d;
+      border-radius: .35rem;
+      background: #fffdf6;
+      color: inherit;
+      font: inherit;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .signup-language:focus-visible { outline: 2px solid #19472b; outline-offset: 2px; }
+    @media (max-width: 700px) {
+      body { background: #faf9f2; }
+      .signup-page { max-width: 35rem; }
+      .signup-header { padding: .8rem clamp(.85rem, 5vw, 1.55rem); }
+      .signup-brand { font: 700 clamp(1rem, 4.5vw, 1.35rem)/1.15 var(--font-main); }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-page">
+    <header class="signup-header">
+      <span class="signup-brand"><img src="/favicon.svg" alt=""> OA Kyrgyz Organic</span>
+      <button id="signupLanguage" class="signup-language" type="button" aria-haspopup="dialog" hidden>Русский</button>
+    </header>
+    <main>
+      <form id="newsletter" class="newsletter-form" method="post" aria-labelledby="newsletterTitle" novalidate hidden>
+        <img class="newsletter-ridgeline" src="/images/newsletter/alpine-ridgeline.webp" alt="" width="1700" height="181" loading="lazy">
+        <fieldset name="fields">
+          <div class="newsletter-spread">
+            <section class="newsletter-details" data-panel="details" aria-labelledby="newsletterTitle">
+              <button class="newsletter-back" type="button" data-back data-copy="back" hidden>Back</button>
+              <h2 id="newsletterTitle" data-copy="title" tabindex="-1">Newsletter signup</h2>
+              <p class="newsletter-intro" data-copy="intro">Enter your name and either a phone number or an email address. You can add both.</p>
+              <div class="newsletter-fields">
+                <label>
+                  <span data-copy="name">Name</span>
+                  <input type="text" name="name" autocomplete="name" maxlength="100" required>
+                </label>
+                <div>
+                  <label for="newsletterPhone" data-copy="phone">Phone number</label>
+                  <div class="newsletter-phone-fields">
+                    <div class="newsletter-phone-country">
+                      <select name="phoneCountry" autocomplete="tel-country-code" aria-label="Country calling code"></select>
+                      <span data-phone-prefix aria-hidden="true"></span>
+                    </div>
+                    <input id="newsletterPhone" type="tel" name="phone" autocomplete="tel-national" aria-describedby="newsletterPhoneExample" maxlength="32" placeholder="700 123 456">
+                  </div>
+                  <p id="newsletterPhoneExample" class="newsletter-phone-example">Example: 700 123 456</p>
+                </div>
+                <label>
+                  <span data-copy="email">Email address</span>
+                  <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@example.com">
+                </label>
+              </div>
+              <div class="newsletter-summary" data-summary hidden>
+                <span data-copy="selected">Selected interests</span>
+                <div data-chips></div>
+              </div>
+              <p class="newsletter-phone-note" data-copy="phoneNote" hidden>Your phone number will be saved with your interests.</p>
+              <label class="newsletter-consent" hidden>
+                <input type="checkbox" name="emailConsent">
+                <span data-copy="consent">I want to receive news and offers from OA Kyrgyz Organic by email.</span>
+              </label>
+            </section>
+            <fieldset class="newsletter-interests" data-panel="interests" aria-describedby="newsletterInterestHelp">
+              <legend id="newsletterInterestsTitle" data-copy="interests" tabindex="-1">What are you interested in?</legend>
+              <p id="newsletterInterestHelp" data-copy="chooseMany">Choose one or more.</p>
+              <div class="newsletter-options">
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="business">
+                  <img src="/images/newsletter/business.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="business">Business</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="art">
+                  <img src="/images/newsletter/art.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="art">Art</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="culture">
+                  <img src="/images/newsletter/culture.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="culture">Culture</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="science">
+                  <img src="/images/newsletter/science.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="science">Science</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="wellness">
+                  <img src="/images/newsletter/wellness.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="wellness">Wellness</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="ai-ict">
+                  <img src="/images/newsletter/ai-ict.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="ai-ict">AI &amp; Technology</span>
+                </label>
+              </div>
+            </fieldset>
+            <button class="newsletter-primary" type="button" data-next data-copy="next" hidden>Continue</button>
+            <button class="newsletter-primary" type="submit" data-copy="save">Save my interests</button>
+          </div>
+        </fieldset>
+        <p id="newsletterStatus" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+    </main>
+  </div>
+  <dialog id="newsletterLanguage" class="newsletter-language" aria-labelledby="newsletterLanguageTitle"></dialog>
+  <script type="module" src="/newsletter/signup.js"></script>
+</body>
+</html>
