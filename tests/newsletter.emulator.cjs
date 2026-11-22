@@ -146,14 +146,17 @@ test('interest form requires a name, valid interests, a contact channel and the 
 });
 
 test('phone-only submissions and newsletter signups capture language and interests with independent consent', async () => {
-    const preferences = { formVersion: 2, name: '  Айзада  ', interests: ['wellness', 'science', 'art'], language: 'ky' };
+    const preferences = {
+        formVersion: 2, name: '  Айзада  ', language: 'ky',
+        interests: ['ai-ict', 'wellness', 'science', 'culture', 'art', 'business']
+    };
     const phoneData = { ...preferences, phone: '0701 234 567', email: '', emailConsent: false };
     const combined = { ...preferences, email: 'combined@example.com', phone: '+996701234567', emailConsent: true };
     await Promise.all([signup(phoneData), signup({ ...phoneData, phone: '+996 (701) 234-567' }), signup(combined)]);
     const phoneId = createHash('sha256').update('phone:+996701234567').digest('hex');
     const phoneRecord = (await subscribers.doc(phoneId).get()).data();
     assert.equal(phoneRecord.name, 'Айзада');
-    assert.deepEqual(phoneRecord.interests, ['art', 'science', 'wellness']);
+    assert.deepEqual(phoneRecord.interests, ['business', 'art', 'culture', 'science', 'wellness', 'ai-ict']);
     assert.equal(phoneRecord.language, 'kg');
     assert.equal(phoneRecord.status, 'contact-only');
     assert.equal(phoneRecord.emailConsent, false);

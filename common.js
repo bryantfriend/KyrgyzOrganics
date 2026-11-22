@@ -1,5 +1,5 @@
 import { COMPANY_ID, detectCompanyFromLocation } from './company-config.js';
-import { chooseNewsletterLanguage, savedStorefrontLanguage } from './storefront/newsletter-signup.js?v=2';
+import { chooseNewsletterLanguage, savedStorefrontLanguage } from './storefront/newsletter-signup.js?v=3';
 
 // --- DOM SAFE HELPERS ---
 export const $ = (id) => document.getElementById(id);

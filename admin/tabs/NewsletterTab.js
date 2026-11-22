@@ -5,7 +5,7 @@ import { COMPANY_ID } from '../../company-config.js';
 const storeRoles = new Set(['admin', 'owner', 'manager', 'marketing']);
 const platformRoles = new Set(['superadmin', 'super_admin']);
 const languages = { en: 'English', ru: 'Русский', kg: 'Кыргызча', ky: 'Кыргызча' };
-const interestLabels = { business: 'Business', art: 'Art', culture: 'Culture', science: 'Science', wellness: 'Wellness' };
+const interestLabels = { business: 'Business', art: 'Art', culture: 'Culture', science: 'Science', wellness: 'Wellness', 'ai-ict': 'AI & Technology' };
 
 function roleName(value) {
   return String(value || '').trim().toLowerCase();

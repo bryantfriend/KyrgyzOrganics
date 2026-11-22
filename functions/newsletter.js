@@ -7,7 +7,7 @@ const PAGE_SIZE = 100;
 const ID_PATTERN = /^[a-f0-9]{64}$/;
 const STORE_ROLES = new Set(['admin', 'manager', 'owner', 'marketing']);
 const PLATFORM_ROLES = new Set(['super_admin', 'superadmin']);
-const INTERESTS = ['business', 'art', 'culture', 'science', 'wellness'];
+const INTERESTS = ['business', 'art', 'culture', 'science', 'wellness', 'ai-ict'];
 const EMAIL_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 const CONSENT_NOTICE = new Map([
     ['en', 'I want to receive news and offers from OA Kyrgyz Organic by email.'],
