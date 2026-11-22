@@ -2,7 +2,7 @@ import { auth, db } from './firebase-config.js';
 import { mountQrPayment } from './qr-payment.js?v=2.15.0';
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { initMobileMenu, loc, setupLanguage, t } from './common.js';
+import { initialLanguageReady, initMobileMenu, loc, setupLanguage, t } from './common.js?v=2.15.3';
 import { buildProductPageUrl, getDisplayPrice, getDisplayPriceType } from './product-utils.js';
 import { getProductExternalLinkCtaLabel, getProductExternalLinkNavigation, getProductExternalLinkProviderName, getProductExternalLinks } from './product-external-links.mjs?v=2.4';
 import { trackProductExternalLinkClickIntent } from './product-external-links.service.js';
@@ -22,7 +22,7 @@ let currentUserProfile = null;
 
 async function init() {
     const companyConfig = initCompanyFromLocation();
-    const storeConfig = await loadStoreConfig(companyConfig.companyId);
+    const [storeConfig] = await Promise.all([loadStoreConfig(companyConfig.companyId), initialLanguageReady]);
     activeStoreName = storeConfig.name || companyConfig.name || activeStoreName;
     applyStoreTheme(storeConfig);
     updateStoreBranding();

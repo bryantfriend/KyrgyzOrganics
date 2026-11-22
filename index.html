@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="storefront-booting">
+<html lang="en" class="storefront-booting" data-choose-language>
 
 <head>
   <meta charset="UTF-8">
@@ -12,13 +12,16 @@
     }, 3500);
   </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=2.15.2">
+  <link rel="stylesheet" href="styles.css?v=2.15.3">
+  <script type="module" src="common.js?v=2.15.3"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
+  <dialog id="newsletterLanguage" class="newsletter-language" aria-labelledby="newsletterLanguageTitle">
+  </dialog>
   <div id="storefrontLoader" class="storefront-loader" role="status" aria-live="polite">
     <div class="storefront-loader-card">
       <div id="storefrontLoaderLogo" class="storefront-loader-logo">OA</div>
@@ -200,24 +203,61 @@
             <p id="footerHours" hidden></p>
             <p id="footerSocial" hidden></p>
           </div>
-        <form id="newsletter" class="newsletter-form" method="post" aria-labelledby="newsletterTitle" hidden>
-          <h2 id="newsletterTitle" data-copy="title">Email newsletter</h2>
+        <form id="newsletter" class="newsletter-form" method="post" aria-labelledby="newsletterTitle" novalidate hidden>
+          <h2 id="newsletterTitle" data-copy="title">Newsletter signup</h2>
+          <p class="newsletter-intro" data-copy="intro">Enter your name and either a phone number or an email address. You can add both.</p>
           <fieldset name="fields">
             <div class="newsletter-fields">
               <label>
-                <span data-copy="email">Email address</span>
-                <input type="email" name="email" autocomplete="email" maxlength="254" required>
+                <span data-copy="name">Name</span>
+                <input type="text" name="name" autocomplete="name" maxlength="100" required>
               </label>
               <label>
-                <span data-copy="phone">Phone number (optional)</span>
+                <span data-copy="phone">Phone number</span>
                 <input type="tel" name="phone" autocomplete="tel" maxlength="32" placeholder="+996 700 123 456">
               </label>
+              <label>
+                <span data-copy="email">Email address</span>
+                <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@example.com">
+              </label>
             </div>
-            <label class="newsletter-consent">
-              <input type="checkbox" name="emailConsent" required>
+            <fieldset class="newsletter-interests" aria-describedby="newsletterInterestHelp">
+              <legend data-copy="interests">What are you interested in?</legend>
+              <p id="newsletterInterestHelp" data-copy="chooseMany">Choose one or more.</p>
+              <div class="newsletter-options">
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="business">
+                  <img src="/images/newsletter/business.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="business">Business</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="art">
+                  <img src="/images/newsletter/art.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="art">Art</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="culture">
+                  <img src="/images/newsletter/culture.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="culture">Culture</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="science">
+                  <img src="/images/newsletter/science.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="science">Science</span>
+                </label>
+                <label class="newsletter-interest">
+                  <input type="checkbox" name="interests" value="wellness">
+                  <img src="/images/newsletter/wellness.webp" width="320" height="240" loading="lazy" alt="">
+                  <span data-copy="wellness">Wellness</span>
+                </label>
+              </div>
+            </fieldset>
+            <p class="newsletter-phone-note" data-copy="phoneNote" hidden>Your phone number will be saved with your interests.</p>
+            <label class="newsletter-consent" hidden>
+              <input type="checkbox" name="emailConsent">
               <span data-copy="consent">I want to receive news and offers from OA Kyrgyz Organic by email.</span>
             </label>
-            <button type="submit" data-copy="subscribe">Subscribe</button>
+            <button type="submit" data-copy="save">Save my interests</button>
           </fieldset>
           <p role="status" aria-live="polite"></p>
         </form>
@@ -459,7 +499,7 @@
     </div>
   </div>
 
-  <script type="module" src="home.js?v=2.15.2"></script>
+  <script type="module" src="home.js?v=2.15.3"></script>
 </body>
 
 </html>

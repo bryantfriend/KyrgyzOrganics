@@ -115,7 +115,9 @@ test('the admin list pages all records exactly once and reports consent status a
     const rows = [...first.subscribers, ...second.subscribers];
     assert.equal(new Set(rows.map(row => row.id)).size, 101);
     const stopped = rows.find(row => row.id === id);
-    assert.deepEqual(Object.keys(stopped).sort(), ['email', 'id', 'language', 'phone', 'status', 'subscribedAt']);
+    assert.deepEqual(Object.keys(stopped).sort(), ['email', 'id', 'interests', 'language', 'name', 'phone', 'status', 'subscribedAt']);
+    assert.equal(stopped.name, '');
+    assert.deepEqual(stopped.interests, []);
     assert.equal(stopped.status, 'unsubscribed');
     assert.equal(stopped.subscribedAt, new Date(stopped.subscribedAt).toISOString());
 });
@@ -129,4 +131,56 @@ test('public Firestore clients cannot read, list, or write subscriber records di
         body: JSON.stringify({ fields: { status: { stringValue: 'subscribed' } } })
     });
     assert.equal(write.status, 403);
+});
+
+test('interest form requires a name, valid interests, a contact channel and the matching email preference', async () => {
+    const valid = { formVersion: 2, name: 'Aida', interests: ['art', 'culture'] };
+    for (const fields of [
+        { name: '' }, { name: 'n'.repeat(101) }, { interests: [] }, { interests: null },
+        { interests: ['business', 'unknown'] }, { email: '', phone: '' }, { email: 123 },
+        { emailConsent: false }, { email: '', phone: '0700123456', emailConsent: true },
+        { formVersion: 3 }
+    ]) {
+        await assert.rejects(signup({ ...valid, ...fields }), { code: 'invalid-argument' });
+    }
+});
+
+test('phone-only submissions and newsletter signups capture language and interests with independent consent', async () => {
+    const preferences = { formVersion: 2, name: '  Айзада  ', interests: ['wellness', 'science', 'art'], language: 'ky' };
+    const phoneData = { ...preferences, phone: '0701 234 567', email: '', emailConsent: false };
+    const combined = { ...preferences, email: 'combined@example.com', phone: '+996701234567', emailConsent: true };
+    await Promise.all([signup(phoneData), signup({ ...phoneData, phone: '+996 (701) 234-567' }), signup(combined)]);
+    const phoneId = createHash('sha256').update('phone:+996701234567').digest('hex');
+    const phoneRecord = (await subscribers.doc(phoneId).get()).data();
+    assert.equal(phoneRecord.name, 'Айзада');
+    assert.deepEqual(phoneRecord.interests, ['art', 'science', 'wellness']);
+    assert.equal(phoneRecord.language, 'kg');
+    assert.equal(phoneRecord.status, 'contact-only');
+    assert.equal(phoneRecord.emailConsent, false);
+    assert.equal(phoneRecord.consentText, undefined);
+    assert.equal((await subscribers.where('phone', '==', '+996701234567').get()).size, 2);
+
+    // An anonymous resubmission cannot rewrite the original respondent's preferences or opt-out.
+    await signup({ ...phoneData, name: 'Another visitor', interests: ['business'] });
+    await unsubscribe(staff, phoneId);
+    assert.deepEqual((await subscribers.doc(phoneId).get()).data(), phoneRecord);
+    await signup({ ...preferences, email, phone: '+996701234567' });
+    assert.equal((await subscribers.doc(id).get()).data().status, 'unsubscribed');
+    assert.equal((await subscribers.doc(id).get()).data().name, undefined);
+
+    const all = [];
+    let cursor;
+    do {
+        const page = await list(staff, cursor ? { cursor } : {});
+        all.push(...page.subscribers);
+        cursor = page.nextCursor;
+    } while (cursor);
+    const contact = all.find(row => row.id === phoneId);
+    assert.equal(contact.status, 'contact-only');
+    assert.equal(contact.email, '');
+    assert.deepEqual(contact.interests, phoneRecord.interests);
+    const newsletterContact = all.find(row => row.email === combined.email);
+    assert.equal(newsletterContact.status, 'subscribed');
+    assert.equal(newsletterContact.name, 'Айзада');
+    assert.deepEqual(newsletterContact.interests, phoneRecord.interests);
 });

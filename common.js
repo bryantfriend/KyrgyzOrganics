@@ -1,4 +1,5 @@
-import { db } from './firebase-config.js';
+import { COMPANY_ID, detectCompanyFromLocation } from './company-config.js';
+import { chooseNewsletterLanguage, savedStorefrontLanguage } from './storefront/newsletter-signup.js?v=2';
 
 // --- DOM SAFE HELPERS ---
 export const $ = (id) => document.getElementById(id);
@@ -6,7 +7,17 @@ export const $$ = (sel) => document.querySelector(sel);
 export const $$$ = (sel) => document.querySelectorAll(sel);
 
 // --- STATE ---
-export let currentLang = localStorage.getItem('site_lang') || 'ru'; // Default RU
+export let currentLang = savedStorefrontLanguage() || 'ru';
+
+export const initialLanguageReady = initializePageLanguage();
+
+async function initializePageLanguage() {
+    if (!document.documentElement.hasAttribute('data-choose-language')) return;
+    if (detectCompanyFromLocation().companyId === COMPANY_ID && !new URLSearchParams(location.search).has('preview')) {
+        currentLang = await chooseNewsletterLanguage(document.getElementById('newsletterLanguage'));
+    }
+    document.documentElement.lang = currentLang === 'kg' ? 'ky' : currentLang;
+}
 
 // --- TRANSLATIONS (Static UI) ---
 export const translations = {
@@ -101,7 +112,7 @@ window.setLang = (lang) => {
 
     // Preserve tenant paths like /dailybread/ instead of allowing href="#"
     // language links to fall back to the root storefront.
-    window.location.assign(window.location.href);
+    window.location.reload();
     return false;
 };
 window.changeLanguage = window.setLang; // Alias for HTML calls

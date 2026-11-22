@@ -1,10 +1,11 @@
 import { db } from './firebase-config.js';
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
-import { $, setupLanguage, currentLang, initMobileMenu } from './common.js';
+import { $, setupLanguage, initialLanguageReady, currentLang, initMobileMenu } from './common.js?v=2.15.3';
 import { COMPANY_ID } from './company-config.js';
 import { getPageDocId } from './firestore-paths.js';
 
 async function init() {
+    await initialLanguageReady;
     setupLanguage();
     initMobileMenu();
 

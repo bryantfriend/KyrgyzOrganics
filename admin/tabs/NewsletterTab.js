@@ -5,6 +5,7 @@ import { COMPANY_ID } from '../../company-config.js';
 const storeRoles = new Set(['admin', 'owner', 'manager', 'marketing']);
 const platformRoles = new Set(['superadmin', 'super_admin']);
 const languages = { en: 'English', ru: 'Русский', kg: 'Кыргызча', ky: 'Кыргызча' };
+const interestLabels = { business: 'Business', art: 'Art', culture: 'Culture', science: 'Science', wellness: 'Wellness' };
 
 function roleName(value) {
   return String(value || '').trim().toLowerCase();
@@ -144,7 +145,9 @@ export class NewsletterTab extends BaseTab {
       const row = document.createElement('tr');
       const subscribed = subscriber.status === 'subscribed';
       const date = subscriber.subscribedAt && new Date(subscriber.subscribedAt);
-      for (const value of [subscriber.email, subscriber.phone || '—', subscribed ? 'Subscribed' : 'Unsubscribed',
+      const emailStatus = subscriber.email ? (subscribed ? 'Subscribed' : 'Unsubscribed') : 'Phone only';
+      const interests = (subscriber.interests || []).map(id => interestLabels[id]).filter(Boolean).join(', ');
+      for (const value of [subscriber.name || '—', subscriber.email || '—', subscriber.phone || '—', interests || '—', emailStatus,
         date && Number.isFinite(date.getTime()) ? date.toLocaleDateString() : '—', languages[subscriber.language] || '—']) {
         row.insertCell().textContent = value;
       }

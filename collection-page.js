@@ -1,7 +1,7 @@
 import { auth, db } from './firebase-config.js';
 import { addDoc, collection, doc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { initMobileMenu, loc, setupLanguage, t } from './common.js';
+import { initialLanguageReady, initMobileMenu, loc, setupLanguage, t } from './common.js?v=2.15.3';
 import { buildProductPageUrl, getDisplayPrice } from './product-utils.js';
 import { getProductExternalLinkCtaLabel, getProductExternalLinkNavigation, getProductExternalLinks } from './product-external-links.mjs?v=2.4';
 import { COMPANY_ID, getCurrentCompanyId, initCompanyFromLocation } from './company-config.js';
@@ -19,7 +19,7 @@ let collectionSessionId = '';
 
 async function init() {
     const companyConfig = initCompanyFromLocation();
-    const storeConfig = await loadStoreConfig(companyConfig.companyId);
+    const [storeConfig] = await Promise.all([loadStoreConfig(companyConfig.companyId), initialLanguageReady]);
     activeStoreName = storeConfig.name || companyConfig.name || activeStoreName;
     applyStoreTheme(storeConfig);
     updateStoreBranding();

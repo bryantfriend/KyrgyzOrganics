@@ -2,7 +2,7 @@ import { db, storage, functions, httpsCallable, auth } from './firebase-config.j
 import { collection, doc, getDoc, addDoc, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 import { ref, uploadBytes } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
 import { createUserWithEmailAndPassword, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import { $, $$, t, loc, currentLang, setupLanguage, initMobileMenu } from './common.js';
+import { $, $$, t, loc, currentLang, initialLanguageReady, setupLanguage, initMobileMenu } from './common.js?v=2.15.3';
 import { buildCollectionPageUrl, buildProductPageUrl, getDisplayPrice, getDisplayPriceType } from './product-utils.js';
 import {
     getProductExternalLinkCtaLabel,
@@ -13,7 +13,7 @@ import { trackProductExternalLinkClickIntent } from './product-external-links.se
 import { COMPANY_ID, getCurrentCompanyId, initCompanyFromLocation } from './company-config.js?v=2.12.2';
 import { getCheckoutSettingsDocId, getInventoryDocId } from './firestore-paths.js';
 import { loadStoreConfig } from './storefront/store-loader.js';
-import { setupNewsletterSignup } from './storefront/newsletter-signup.js';
+import { setupNewsletterSignup } from './storefront/newsletter-signup.js?v=2';
 import { catalogueRepository } from './storefront/catalogue-repository.js';
 import { applyStoreTheme } from './storefront/theme-engine.js';
 import { getFallbackStoreConfig } from './storefront/defaults/default-store-config.js';
@@ -426,7 +426,7 @@ async function init() {
         applyStoreTheme(fallbackStoreConfig);
         updateStorefrontLoader(fallbackStoreConfig);
 
-        activeStoreConfig = await loadStoreConfig(companyConfig.companyId);
+        [activeStoreConfig] = await Promise.all([loadStoreConfig(companyConfig.companyId), initialLanguageReady]);
         activeStoreConfig = applySaaelPresentation(activeStoreConfig);
         activeStoreName = activeStoreConfig.name || activeStoreName;
         applyStoreTheme(activeStoreConfig);

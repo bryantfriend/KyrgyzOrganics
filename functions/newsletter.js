@@ -7,6 +7,7 @@ const PAGE_SIZE = 100;
 const ID_PATTERN = /^[a-f0-9]{64}$/;
 const STORE_ROLES = new Set(['admin', 'manager', 'owner', 'marketing']);
 const PLATFORM_ROLES = new Set(['super_admin', 'superadmin']);
+const INTERESTS = ['business', 'art', 'culture', 'science', 'wellness'];
 const EMAIL_PATTERN = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 const CONSENT_NOTICE = new Map([
     ['en', 'I want to receive news and offers from OA Kyrgyz Organic by email.'],
@@ -21,11 +22,19 @@ module.exports = function createNewsletterFunctions({ db, functions, admin }) {
     const { FieldValue, FieldPath } = admin.firestore;
 
     function normalizeSignup(data) {
-        if (data?.emailConsent !== true) {
-            throw new HttpsError('invalid-argument', 'Choose to receive the email newsletter to sign up.');
+        if (!data || typeof data !== 'object' || Array.isArray(data)) {
+            throw new HttpsError('invalid-argument', 'Enter your contact details.');
         }
-        const email = typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
-        if (email.length > 254 || !EMAIL_PATTERN.test(email) || email.indexOf('@') > 64) {
+        // Existing storefront tabs can continue submitting the original email-only form.
+        const hasPreferences = 'formVersion' in data || 'name' in data || 'interests' in data;
+        if ('formVersion' in data && data.formVersion !== 2) {
+            throw new HttpsError('invalid-argument', 'Unsupported signup form version.');
+        }
+        if (data.email != null && typeof data.email !== 'string') {
+            throw new HttpsError('invalid-argument', 'Enter a valid email address.');
+        }
+        const email = (data.email || '').trim().toLowerCase();
+        if (email && (email.length > 254 || !EMAIL_PATTERN.test(email) || email.indexOf('@') > 64)) {
             throw new HttpsError('invalid-argument', 'Enter a valid email address.');
         }
         if (data.phone != null && (typeof data.phone !== 'string' || data.phone.length > 40)) {
@@ -39,11 +48,28 @@ module.exports = function createNewsletterFunctions({ db, functions, admin }) {
         if (rawPhone && !/^\+[1-9]\d{7,14}$/.test(phone)) {
             throw new HttpsError('invalid-argument', 'Enter a Kyrgyz number or include your country code.');
         }
+        if (!email && (!hasPreferences || !phone)) {
+            throw new HttpsError('invalid-argument', 'Enter an email address or phone number.');
+        }
+        const emailConsent = data.emailConsent === true;
+        if (email ? !emailConsent : (data.emailConsent != null && data.emailConsent !== false)) {
+            throw new HttpsError('invalid-argument', 'Email newsletter consent requires an email address and an explicit opt-in.');
+        }
         const language = data.language === 'ky' ? 'kg' : data.language ?? 'en';
         if (!CONSENT_NOTICE.has(language)) {
             throw new HttpsError('invalid-argument', 'Unsupported newsletter language.');
         }
-        return { email, phone, language };
+        const contact = { email, phone, language, emailConsent };
+        if (!hasPreferences) return contact;
+        const name = typeof data.name === 'string' ? data.name.trim() : '';
+        if (!name || name.length > 100 || /[\u0000-\u001f\u007f]/.test(name)) {
+            throw new HttpsError('invalid-argument', 'Enter a name of up to 100 characters.');
+        }
+        if (!Array.isArray(data.interests) || !data.interests.length || data.interests.length > INTERESTS.length ||
+            !data.interests.every(interest => INTERESTS.includes(interest))) {
+            throw new HttpsError('invalid-argument', 'Choose one or more of the listed interests.');
+        }
+        return { ...contact, formVersion: 2, name, interests: INTERESTS.filter(interest => data.interests.includes(interest)) };
     }
 
     function newsletterAccess(identity) {
@@ -71,19 +97,20 @@ module.exports = function createNewsletterFunctions({ db, functions, admin }) {
     }
 
     const subscribeNewsletter = onCall(async request => {
-        const { email, phone, language } = normalizeSignup(request.data);
-        const id = createHash('sha256').update(email).digest('hex');
+        const contact = normalizeSignup(request.data);
+        // Email IDs stay compatible with existing records and opt-outs. A shared phone
+        // number is never evidence that someone owns a previously supplied email.
+        const identity = contact.email || 'phone:' + contact.phone;
+        const id = createHash('sha256').update(identity).digest('hex');
         const ref = subscribers.doc(id);
         await db.runTransaction(async transaction => {
             // A retry or another person submitting this address must never overwrite its original
             // details or reverse an opt-out. Return the same acknowledgement in all three cases.
             if ((await transaction.get(ref)).exists) return;
             transaction.create(ref, {
-                email, phone, language,
-                status: 'subscribed',
-                emailConsent: true,
-                consentVersion: 1,
-                consentText: CONSENT_NOTICE.get(language),
+                ...contact,
+                status: contact.emailConsent ? 'subscribed' : 'contact-only',
+                ...(contact.emailConsent ? { consentVersion: 1, consentText: CONSENT_NOTICE.get(contact.language) } : {}),
                 subscribedAt: FieldValue.serverTimestamp()
             });
         });
@@ -102,10 +129,11 @@ module.exports = function createNewsletterFunctions({ db, functions, admin }) {
         }
         const snapshot = await query.limit(PAGE_SIZE + 1).get();
         const page = snapshot.docs.slice(0, PAGE_SIZE).map(doc => {
-            const { email, phone, status, emailConsent, subscribedAt, language } = doc.data();
+            const { email, phone, status, emailConsent, subscribedAt, language, name, interests } = doc.data();
             return {
-                id: doc.id, email, phone, language,
-                status: status === 'subscribed' && emailConsent === true ? 'subscribed' : 'unsubscribed',
+                id: doc.id, email: email || '', phone: phone || '', language, name: name || '',
+                interests: Array.isArray(interests) ? INTERESTS.filter(interest => interests.includes(interest)) : [],
+                status: !email ? 'contact-only' : status === 'subscribed' && emailConsent === true ? 'subscribed' : 'unsubscribed',
                 subscribedAt: subscribedAt.toDate().toISOString()
             };
         });
@@ -125,7 +153,7 @@ module.exports = function createNewsletterFunctions({ db, functions, admin }) {
         await db.runTransaction(async transaction => {
             const snapshot = await transaction.get(ref);
             if (!snapshot.exists) throw new HttpsError('not-found', 'Subscriber was not found.');
-            if (snapshot.data().status === 'unsubscribed') return;
+            if (!snapshot.data().email || snapshot.data().status === 'unsubscribed') return;
             transaction.update(ref, {
                 status: 'unsubscribed',
                 emailConsent: false,
