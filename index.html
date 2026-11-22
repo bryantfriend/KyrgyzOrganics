@@ -12,8 +12,8 @@
     }, 3500);
   </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=2.15.5">
-  <script type="module" src="common.js?v=2.15.5"></script>
+  <link rel="stylesheet" href="styles.css?v=2.15.6">
+  <script type="module" src="common.js?v=2.15.6"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=STIX+Two+Text:wght@600;700&amp;display=swap" rel="stylesheet">
@@ -204,10 +204,17 @@
                     <span data-copy="name">Name</span>
                     <input type="text" name="name" autocomplete="name" maxlength="100" required>
                   </label>
-                  <label>
-                    <span data-copy="phone">Phone number</span>
-                    <input type="tel" name="phone" autocomplete="tel" maxlength="32" placeholder="+996 700 123 456">
-                  </label>
+                  <div>
+                    <label for="newsletterPhone" data-copy="phone">Phone number</label>
+                    <div class="newsletter-phone-fields">
+                      <div class="newsletter-phone-country">
+                        <select name="phoneCountry" autocomplete="tel-country-code" aria-label="Country calling code"></select>
+                        <span data-phone-prefix aria-hidden="true"></span>
+                      </div>
+                      <input id="newsletterPhone" type="tel" name="phone" autocomplete="tel-national" aria-describedby="newsletterPhoneExample" maxlength="32" placeholder="700 123 456">
+                    </div>
+                    <p id="newsletterPhoneExample" class="newsletter-phone-example">Example: 700 123 456</p>
+                  </div>
                   <label>
                     <span data-copy="email">Email address</span>
                     <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@example.com">
@@ -263,7 +270,7 @@
               <button class="newsletter-primary" type="submit" data-copy="save">Save my interests</button>
             </div>
           </fieldset>
-          <p role="status" aria-live="polite"></p>
+          <p id="newsletterStatus" role="status" aria-live="polite" tabindex="-1"></p>
         </form>
         <div>
           <h3 style="color: white; margin-bottom: 1rem;" id="footAboutTitle">OA Kyrgyz Organic</h3>
@@ -515,7 +522,7 @@
     </div>
   </div>
 
-  <script type="module" src="home.js?v=2.15.5"></script>
+  <script type="module" src="home.js?v=2.15.6"></script>
 </body>
 
 </html>

@@ -3,6 +3,7 @@ const newsletterCopy = {
         title: 'Newsletter signup',
         intro: 'Enter your name and either a phone number or an email address. You can add both.',
         name: 'Name', phone: 'Phone number', email: 'Email address',
+        countryCode: 'Country calling code', otherCountry: 'Other country', phoneExample: 'Example: {number}',
         interests: 'What are you interested in?', chooseMany: 'Choose one or more.',
         mobileInterests: 'Choose your interests', mobileTitle: 'Your details',
         next: 'Continue', back: 'Back', selected: 'Selected interests', removeInterest: 'Remove {interest}',
@@ -10,9 +11,9 @@ const newsletterCopy = {
         consent: 'I want to receive news and offers from OA Kyrgyz Organic by email.',
         phoneNote: 'Your phone number will be saved with your interests.',
         save: 'Save my interests', subscribe: 'Subscribe', sending: 'Saving…',
-        received: 'Thank you. We received your request.',
+        received: 'Thank you! Your form was submitted.',
         missingName: 'Enter your name.', missingContact: 'Enter a phone number or an email address.',
-        invalidPhone: 'Enter a Kyrgyz phone number or include your country code.',
+        invalidPhone: 'Enter a phone number like the example.',
         invalidEmail: 'Enter a valid email address.', missingInterest: 'Choose at least one interest.',
         missingConsent: 'Confirm you would like to receive the email newsletter.',
         invalid: 'Check the details on the form and try again.',
@@ -22,6 +23,7 @@ const newsletterCopy = {
         title: 'Подписка на рассылку',
         intro: 'Укажите имя и номер телефона или электронную почту. Можно указать и то и другое.',
         name: 'Имя', phone: 'Номер телефона', email: 'Электронная почта',
+        countryCode: 'Телефонный код страны', otherCountry: 'Другая страна', phoneExample: 'Пример: {number}',
         interests: 'Что вам интересно?', chooseMany: 'Выберите одну или несколько тем.',
         mobileInterests: 'Выберите интересы', mobileTitle: 'Ваши данные',
         next: 'Далее', back: 'Назад', selected: 'Выбранные интересы', removeInterest: 'Убрать тему «{interest}»',
@@ -29,9 +31,9 @@ const newsletterCopy = {
         consent: 'Я хочу получать новости и предложения OA Kyrgyz Organic по электронной почте.',
         phoneNote: 'Мы сохраним ваш номер телефона вместе с выбранными темами.',
         save: 'Сохранить интересы', subscribe: 'Подписаться', sending: 'Сохранение…',
-        received: 'Спасибо. Мы получили вашу заявку.',
+        received: 'Спасибо! Ваша форма отправлена.',
         missingName: 'Укажите имя.', missingContact: 'Укажите номер телефона или электронную почту.',
-        invalidPhone: 'Введите кыргызстанский номер телефона или укажите код страны.',
+        invalidPhone: 'Введите номер телефона по примеру.',
         invalidEmail: 'Введите действительный адрес электронной почты.', missingInterest: 'Выберите хотя бы одну тему.',
         missingConsent: 'Подтвердите, что хотите получать рассылку по электронной почте.',
         invalid: 'Проверьте данные в форме и попробуйте ещё раз.',
@@ -41,6 +43,7 @@ const newsletterCopy = {
         title: 'Жаңылыктарга жазылуу',
         intro: 'Атыңызды жана телефон номериңизди же электрондук почта дарегиңизди жазыңыз. Экөөнү тең көрсөтсөңүз болот.',
         name: 'Аты-жөнүңүз', phone: 'Телефон номери', email: 'Электрондук почта',
+        countryCode: 'Өлкөнүн телефон коду', otherCountry: 'Башка өлкө', phoneExample: 'Мисалы: {number}',
         interests: 'Сизди эмне кызыктырат?', chooseMany: 'Бир же бир нече теманы тандаңыз.',
         mobileInterests: 'Кызыккан темаларыңызды тандаңыз', mobileTitle: 'Маалыматтарыңыз',
         next: 'Улантуу', back: 'Артка', selected: 'Тандалган темалар', removeInterest: '«{interest}» темасын алып салуу',
@@ -48,15 +51,38 @@ const newsletterCopy = {
         consent: 'OA Kyrgyz Organic компаниясынын жаңылыктарын жана сунуштарын электрондук почта аркылуу алгым келет.',
         phoneNote: 'Телефон номериңизди сиз тандаган темалар менен бирге сактайбыз.',
         save: 'Кызыкчылыктарымды сактоо', subscribe: 'Жазылуу', sending: 'Сакталууда…',
-        received: 'Рахмат. Өтүнүчүңүздү алдык.',
+        received: 'Рахмат! Формаңыз жөнөтүлдү.',
         missingName: 'Атыңызды жазыңыз.', missingContact: 'Телефон номериңизди же электрондук почта дарегиңизди жазыңыз.',
-        invalidPhone: 'Кыргызстандын телефон номерин жазыңыз же өлкө кодун кошуңуз.',
+        invalidPhone: 'Телефон номериңизди мисалдагыдай жазыңыз.',
         invalidEmail: 'Электрондук почта дарегин туура жазыңыз.', missingInterest: 'Жок дегенде бир теманы тандаңыз.',
         missingConsent: 'Жаңылыктарды электрондук почта аркылуу алууга макул экениңизди ырастаңыз.',
         invalid: 'Формадагы маалыматтарды текшерип, кайра аракет кылыңыз.',
         failed: 'Өтүнүчүңүз жөнөтүлгөн жок. Кайра аракет кылыңыз.',
     },
 };
+
+const phoneCountries = {
+    KG: ['+996', '700 123 456'],
+    KZ: ['+7', '701 123 4567'],
+    UZ: ['+998', '90 123 45 67'],
+    TJ: ['+992', '918 12 34 56'],
+    TM: ['+993', '65 12 34 56'],
+    RU: ['+7', '912 345 6789'],
+    CN: ['+86', '131 2345 6789'],
+    TR: ['+90', '532 123 45 67'],
+    DE: ['+49', '151 23456789'],
+    GB: ['+44', '7700 900123'],
+    US: ['+1', '202 555 0143'],
+    CA: ['+1', '416 555 0143'],
+};
+
+function normalizeNewsletterPhone(value, country) {
+    const digits = value.replace(/[\s().-]/g, '');
+    if (digits.startsWith('+') || !country) return digits;
+    const [prefix] = phoneCountries[country];
+    if (country === 'KG' && /^996[1-9]\d{8}$/.test(digits)) return '+' + digits;
+    return prefix + digits.replace(/^0+/, '');
+}
 
 export function savedStorefrontLanguage() {
     try {
@@ -102,10 +128,12 @@ export async function chooseNewsletterLanguage(dialog, force = false) {
 export function setupNewsletterSignup(form, siteLanguage, subscribe) {
     let language;
     let copy;
-    const { fields, name, email, phone, emailConsent } = form.elements;
+    const { fields, name, email, phone, phoneCountry, emailConsent } = form.elements;
     const interests = Array.from(form.querySelectorAll('input[name="interests"]'));
     const consentLabel = emailConsent.closest('label');
     const phoneNote = form.querySelector('.newsletter-phone-note');
+    const phoneExample = form.querySelector('#newsletterPhoneExample');
+    const phonePrefix = form.querySelector('[data-phone-prefix]');
     const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector('[role="status"]');
     const topicsPanel = form.querySelector('[data-panel="interests"]');
@@ -118,6 +146,25 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
     const chips = form.querySelector('[data-chips]');
     const narrow = window.matchMedia('(max-width: 700px)');
     let mobileStep = 'interests';
+    let submitted = false;
+
+    function renderPhoneCountries() {
+        const selected = phoneCountry.value || 'KG';
+        const regions = new Intl.DisplayNames(language === 'kg' ? 'ky' : language, { type: 'region' });
+        const options = Object.entries(phoneCountries).map(([country, [prefix]]) =>
+            new Option(prefix + ' · ' + regions.of(country), country));
+        phoneCountry.replaceChildren(...options, new Option(copy.otherCountry, 'other'));
+        phoneCountry.value = selected;
+        phoneCountry.setAttribute('aria-label', copy.countryCode);
+    }
+
+    function showConfirmation(focus = false) {
+        fields.hidden = true;
+        form.dataset.step = 'submitted';
+        form.setAttribute('aria-labelledby', status.id);
+        status.textContent = copy.received;
+        if (focus) status.focus();
+    }
 
     function selectedInterests() {
         return interests.filter(input => input.checked);
@@ -140,6 +187,7 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
     }
 
     function showPanels(focusHeading = false) {
+        if (submitted) return;
         if (mobileStep === 'details' && !selectedInterests().length) mobileStep = 'interests';
         const step = narrow.matches ? mobileStep : 'all';
         const focused = form.contains(document.activeElement) ? document.activeElement : null;
@@ -201,6 +249,10 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
     narrow.addEventListener('change', () => showPanels());
 
     function updateContactOptions() {
+        const [prefix, example] = phoneCountries[phoneCountry.value] || ['+', '+33 6 12 34 56 78'];
+        phonePrefix.textContent = prefix;
+        phone.placeholder = example;
+        phoneExample.textContent = copy.phoneExample.replace('{number}', example);
         const hasEmail = Boolean(email.value.trim());
         consentLabel.hidden = !hasEmail;
         emailConsent.required = hasEmail;
@@ -217,6 +269,11 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
         form.querySelectorAll('[data-copy]').forEach(element => {
             element.textContent = copy[element.dataset.copy];
         });
+        if (submitted) {
+            showConfirmation();
+            return;
+        }
+        renderPhoneCountries();
         status.textContent = '';
         for (const control of [name, phone, email, interests[0], emailConsent]) control.setCustomValidity('');
         updateContactOptions();
@@ -231,23 +288,27 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (fields.disabled) return;
+        if (fields.disabled || submitted) return;
         if (narrow.matches && mobileStep === 'interests') {
             goToDetails();
             return;
         }
         if (!validateInterests()) return;
         updateContactOptions();
+        const rawPhone = phone.value.trim();
+        const normalizedPhone = rawPhone && normalizeNewsletterPhone(rawPhone,
+            phoneCountry.value === 'other' ? '' : phoneCountry.value);
         const payload = {
             formVersion: 2,
-            name: name.value.trim(), phone: phone.value.trim(), email: email.value.trim(),
+            name: name.value.trim(), phone: normalizedPhone, email: email.value.trim(),
             interests: selectedInterests().map(input => input.value),
             emailConsent: emailConsent.checked, language,
         };
-        const compactPhone = payload.phone.replace(/[\s()-]/g, '');
+        const validPhone = /^\+[1-9]\d{7,14}$/.test(normalizedPhone) &&
+            (!normalizedPhone.startsWith('+996') || /^\+996[1-9]\d{8}$/.test(normalizedPhone));
         name.setCustomValidity(payload.name ? '' : copy.missingName);
-        phone.setCustomValidity(!payload.phone && !payload.email ? copy.missingContact :
-            payload.phone && !/^(?:\+[1-9]\d{7,14}|(?:996|0)?[1-9]\d{8})$/.test(compactPhone) ? copy.invalidPhone : '');
+        phone.setCustomValidity(!rawPhone && !payload.email ? copy.missingContact :
+            rawPhone && !validPhone ? copy.invalidPhone : '');
         email.setCustomValidity(payload.email && (email.validity.typeMismatch || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)) ? copy.invalidEmail : '');
         emailConsent.setCustomValidity(payload.email && !payload.emailConsent ? copy.missingConsent : '');
         if (!form.reportValidity()) return;
@@ -258,13 +319,8 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
         try {
             await subscribe(payload);
             form.reset();
-            mobileStep = 'interests';
-            showPanels();
-            status.textContent = copy.received;
-            if (narrow.matches) {
-                status.tabIndex = -1;
-                status.focus();
-            }
+            submitted = true;
+            showConfirmation(true);
         } catch (error) {
             status.textContent = error.code === 'functions/invalid-argument' ? copy.invalid : copy.failed;
         } finally {

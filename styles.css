@@ -1264,7 +1264,7 @@ body.has-sticky-cart .footer {
 
 .newsletter-fields label, .newsletter-summary > span { font-weight: 600; }
 
-.newsletter-fields input {
+.newsletter-fields input, .newsletter-fields select {
     display: block;
     width: 100%;
     min-height: 2.85rem;
@@ -1280,6 +1280,45 @@ body.has-sticky-cart .footer {
 }
 
 .newsletter-fields input::placeholder { color: #656d61; }
+
+.newsletter-phone-fields {
+    display: grid;
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: .4rem;
+}
+
+.newsletter-phone-fields :is(input, select) {
+    min-width: 0;
+    padding-inline: .55rem;
+}
+
+.newsletter-phone-country { position: relative; }
+.newsletter-fields .newsletter-phone-country select { color: transparent; }
+.newsletter-phone-country option { color: var(--journal-ink); }
+.newsletter-phone-country::after {
+    content: '';
+    position: absolute;
+    top: calc(50% + .1rem);
+    right: .63rem;
+    border: .28rem solid transparent;
+    border-top-color: var(--journal-ink);
+    pointer-events: none;
+}
+.newsletter-phone-country span {
+    position: absolute;
+    inset: .34rem 1.35rem 0 .55rem;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+.newsletter-phone-country select { appearance: none; }
+
+.newsletter-phone-example {
+    margin-top: .25rem;
+    color: #505e4e;
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
 
 .newsletter-options {
     display: grid;
@@ -1340,7 +1379,7 @@ body.has-sticky-cart .footer {
 }
 
 .newsletter-interest:has(input:focus-visible),
-.newsletter-fields input:focus-visible,
+.newsletter-fields :is(input, select):focus-visible,
 .newsletter-form button:focus-visible,
 .newsletter-language button:focus-visible {
     outline: 3px solid #43744b;
@@ -1387,6 +1426,15 @@ body.has-sticky-cart .footer {
     margin-top: 1.05rem;
     color: var(--journal-ink);
     font-weight: 600;
+}
+
+.newsletter-form[data-step="submitted"] [role="status"] {
+    padding: clamp(1.1rem, 4vw, 2.75rem);
+    border: 1px solid #899582;
+    border-radius: .5rem;
+    background: #e7eddf;
+    font-size: clamp(1.15rem, 2.5vw, 1.8rem);
+    text-align: center;
 }
 
 .newsletter-language {
@@ -1513,7 +1561,7 @@ body.has-sticky-cart .footer {
 
     .newsletter-interest:has(input:checked) { background: #e3efdf; }
     .newsletter-primary { width: 100%; min-height: 3rem; font-size: 1.04rem; border-radius: 2rem; }
-    .newsletter-fields input { background: #fffdf7; border-radius: .6rem; }
+    .newsletter-fields :is(input, select) { background: #fffdf7; border-radius: .6rem; }
     .newsletter-back {
         display: inline-flex;
         align-items: center;
