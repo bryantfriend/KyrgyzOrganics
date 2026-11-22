@@ -1,5 +1,5 @@
 import { COMPANY_ID, detectCompanyFromLocation } from './company-config.js';
-import { chooseNewsletterLanguage, savedStorefrontLanguage } from './storefront/newsletter-signup.js?v=3';
+import { chooseNewsletterLanguage, savedStorefrontLanguage } from './storefront/newsletter-signup.js?v=4';
 
 // --- DOM SAFE HELPERS ---
 export const $ = (id) => document.getElementById(id);
@@ -108,7 +108,10 @@ window.setLang = (lang) => {
     if (event?.preventDefault) event.preventDefault();
 
     currentLang = lang;
-    localStorage.setItem('site_lang', lang);
+    try { localStorage.setItem('site_lang', lang); } catch { /* Apply the selection for this visit. */ }
+    document.documentElement.lang = lang === 'kg' ? 'ky' : lang;
+    const refresh = new CustomEvent('storefront-language-change', { cancelable: true, detail: lang });
+    if (!window.dispatchEvent(refresh)) return false;
 
     // Preserve tenant paths like /dailybread/ instead of allowing href="#"
     // language links to fall back to the root storefront.

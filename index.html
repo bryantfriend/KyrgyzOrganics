@@ -12,11 +12,11 @@
     }, 3500);
   </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=2.15.3">
-  <script type="module" src="common.js?v=2.15.4"></script>
+  <link rel="stylesheet" href="styles.css?v=2.15.5">
+  <script type="module" src="common.js?v=2.15.5"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=STIX+Two+Text:wght@600;700&amp;display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -191,81 +191,92 @@
   <footer class="footer" id="contact">
     <div class="container">
       <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between;">
+        <form id="newsletter" class="newsletter-form" method="post" aria-labelledby="newsletterTitle" novalidate hidden>
+          <img class="newsletter-ridgeline" src="/images/newsletter/alpine-ridgeline.webp" alt="" width="1700" height="181" loading="lazy">
+          <fieldset name="fields">
+            <div class="newsletter-spread">
+              <section class="newsletter-details" data-panel="details" aria-labelledby="newsletterTitle">
+                <button class="newsletter-back" type="button" data-back data-copy="back" hidden>Back</button>
+                <h2 id="newsletterTitle" data-copy="title" tabindex="-1">Newsletter signup</h2>
+                <p class="newsletter-intro" data-copy="intro">Enter your name and either a phone number or an email address. You can add both.</p>
+                <div class="newsletter-fields">
+                  <label>
+                    <span data-copy="name">Name</span>
+                    <input type="text" name="name" autocomplete="name" maxlength="100" required>
+                  </label>
+                  <label>
+                    <span data-copy="phone">Phone number</span>
+                    <input type="tel" name="phone" autocomplete="tel" maxlength="32" placeholder="+996 700 123 456">
+                  </label>
+                  <label>
+                    <span data-copy="email">Email address</span>
+                    <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@example.com">
+                  </label>
+                </div>
+                <div class="newsletter-summary" data-summary hidden>
+                  <span data-copy="selected">Selected interests</span>
+                  <div data-chips></div>
+                </div>
+                <p class="newsletter-phone-note" data-copy="phoneNote" hidden>Your phone number will be saved with your interests.</p>
+                <label class="newsletter-consent" hidden>
+                  <input type="checkbox" name="emailConsent">
+                  <span data-copy="consent">I want to receive news and offers from OA Kyrgyz Organic by email.</span>
+                </label>
+              </section>
+              <fieldset class="newsletter-interests" data-panel="interests" aria-describedby="newsletterInterestHelp">
+                <legend id="newsletterInterestsTitle" data-copy="interests" tabindex="-1">What are you interested in?</legend>
+                <p id="newsletterInterestHelp" data-copy="chooseMany">Choose one or more.</p>
+                <div class="newsletter-options">
+                  <label class="newsletter-interest">
+                    <input type="checkbox" name="interests" value="business">
+                    <img src="/images/newsletter/business.webp" width="320" height="240" loading="lazy" alt="">
+                    <span data-copy="business">Business</span>
+                  </label>
+                  <label class="newsletter-interest">
+                    <input type="checkbox" name="interests" value="art">
+                    <img src="/images/newsletter/art.webp" width="320" height="240" loading="lazy" alt="">
+                    <span data-copy="art">Art</span>
+                  </label>
+                  <label class="newsletter-interest">
+                    <input type="checkbox" name="interests" value="culture">
+                    <img src="/images/newsletter/culture.webp" width="320" height="240" loading="lazy" alt="">
+                    <span data-copy="culture">Culture</span>
+                  </label>
+                  <label class="newsletter-interest">
+                    <input type="checkbox" name="interests" value="science">
+                    <img src="/images/newsletter/science.webp" width="320" height="240" loading="lazy" alt="">
+                    <span data-copy="science">Science</span>
+                  </label>
+                  <label class="newsletter-interest">
+                    <input type="checkbox" name="interests" value="wellness">
+                    <img src="/images/newsletter/wellness.webp" width="320" height="240" loading="lazy" alt="">
+                    <span data-copy="wellness">Wellness</span>
+                  </label>
+                  <label class="newsletter-interest">
+                    <input type="checkbox" name="interests" value="ai-ict">
+                    <img src="/images/newsletter/ai-ict.webp" width="320" height="240" loading="lazy" alt="">
+                    <span data-copy="ai-ict">AI &amp; Technology</span>
+                  </label>
+                </div>
+              </fieldset>
+              <button class="newsletter-primary" type="button" data-next data-copy="next" hidden>Continue</button>
+              <button class="newsletter-primary" type="submit" data-copy="save">Save my interests</button>
+            </div>
+          </fieldset>
+          <p role="status" aria-live="polite"></p>
+        </form>
         <div>
           <h3 style="color: white; margin-bottom: 1rem;" id="footAboutTitle">OA Kyrgyz Organic</h3>
           <p id="footAboutText">Connecting you with the best<br>organic producers in Kyrgyzstan.</p>
         </div>
-          <div>
-            <h4 style="color: white; margin-bottom: 0.5rem;">Contact</h4>
-            <p id="footerEmail">info@kyrgyzorganic.kg</p>
-            <p id="footerPhone">+996 555 123 456</p>
-            <p id="footerAddress">Bishkek, Kyrgyzstan</p>
-            <p id="footerHours" hidden></p>
-            <p id="footerSocial" hidden></p>
-          </div>
-        <form id="newsletter" class="newsletter-form" method="post" aria-labelledby="newsletterTitle" novalidate hidden>
-          <h2 id="newsletterTitle" data-copy="title">Newsletter signup</h2>
-          <p class="newsletter-intro" data-copy="intro">Enter your name and either a phone number or an email address. You can add both.</p>
-          <fieldset name="fields">
-            <div class="newsletter-fields">
-              <label>
-                <span data-copy="name">Name</span>
-                <input type="text" name="name" autocomplete="name" maxlength="100" required>
-              </label>
-              <label>
-                <span data-copy="phone">Phone number</span>
-                <input type="tel" name="phone" autocomplete="tel" maxlength="32" placeholder="+996 700 123 456">
-              </label>
-              <label>
-                <span data-copy="email">Email address</span>
-                <input type="email" name="email" autocomplete="email" maxlength="254" placeholder="name@example.com">
-              </label>
-            </div>
-            <fieldset class="newsletter-interests" aria-describedby="newsletterInterestHelp">
-              <legend data-copy="interests">What are you interested in?</legend>
-              <p id="newsletterInterestHelp" data-copy="chooseMany">Choose one or more.</p>
-              <div class="newsletter-options">
-                <label class="newsletter-interest">
-                  <input type="checkbox" name="interests" value="business">
-                  <img src="/images/newsletter/business.webp" width="320" height="240" loading="lazy" alt="">
-                  <span data-copy="business">Business</span>
-                </label>
-                <label class="newsletter-interest">
-                  <input type="checkbox" name="interests" value="art">
-                  <img src="/images/newsletter/art.webp" width="320" height="240" loading="lazy" alt="">
-                  <span data-copy="art">Art</span>
-                </label>
-                <label class="newsletter-interest">
-                  <input type="checkbox" name="interests" value="culture">
-                  <img src="/images/newsletter/culture.webp" width="320" height="240" loading="lazy" alt="">
-                  <span data-copy="culture">Culture</span>
-                </label>
-                <label class="newsletter-interest">
-                  <input type="checkbox" name="interests" value="science">
-                  <img src="/images/newsletter/science.webp" width="320" height="240" loading="lazy" alt="">
-                  <span data-copy="science">Science</span>
-                </label>
-                <label class="newsletter-interest">
-                  <input type="checkbox" name="interests" value="wellness">
-                  <img src="/images/newsletter/wellness.webp" width="320" height="240" loading="lazy" alt="">
-                  <span data-copy="wellness">Wellness</span>
-                </label>
-                <label class="newsletter-interest">
-                  <input type="checkbox" name="interests" value="ai-ict">
-                  <img src="/images/newsletter/ai-ict.webp" width="320" height="240" loading="lazy" alt="">
-                  <span data-copy="ai-ict">AI &amp; Technology</span>
-                </label>
-              </div>
-            </fieldset>
-            <p class="newsletter-phone-note" data-copy="phoneNote" hidden>Your phone number will be saved with your interests.</p>
-            <label class="newsletter-consent" hidden>
-              <input type="checkbox" name="emailConsent">
-              <span data-copy="consent">I want to receive news and offers from OA Kyrgyz Organic by email.</span>
-            </label>
-            <button type="submit" data-copy="save">Save my interests</button>
-          </fieldset>
-          <p role="status" aria-live="polite"></p>
-        </form>
+        <div>
+          <h4 style="color: white; margin-bottom: 0.5rem;">Contact</h4>
+          <p id="footerEmail">info@kyrgyzorganic.kg</p>
+          <p id="footerPhone">+996 555 123 456</p>
+          <p id="footerAddress">Bishkek, Kyrgyzstan</p>
+          <p id="footerHours" hidden></p>
+          <p id="footerSocial" hidden></p>
+        </div>
       </div>
       <div style="margin-top: 2rem; border-top: 1px solid #444; padding-top: 1rem; font-size: 0.8rem;">
         <p><span id="copyrightText">© 2025 OA Kyrgyz Organic. All rights reserved. | </span><a id="footAdmin" href="/admin/admin.html"
@@ -504,7 +515,7 @@
     </div>
   </div>
 
-  <script type="module" src="home.js?v=2.15.4"></script>
+  <script type="module" src="home.js?v=2.15.5"></script>
 </body>
 
 </html>

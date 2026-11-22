@@ -4,6 +4,8 @@ const newsletterCopy = {
         intro: 'Enter your name and either a phone number or an email address. You can add both.',
         name: 'Name', phone: 'Phone number', email: 'Email address',
         interests: 'What are you interested in?', chooseMany: 'Choose one or more.',
+        mobileInterests: 'Choose your interests', mobileTitle: 'Your details',
+        next: 'Continue', back: 'Back', selected: 'Selected interests', removeInterest: 'Remove {interest}',
         business: 'Business', art: 'Art', culture: 'Culture', science: 'Science', wellness: 'Wellness', 'ai-ict': 'AI & Technology',
         consent: 'I want to receive news and offers from OA Kyrgyz Organic by email.',
         phoneNote: 'Your phone number will be saved with your interests.',
@@ -21,6 +23,8 @@ const newsletterCopy = {
         intro: 'Укажите имя и номер телефона или электронную почту. Можно указать и то и другое.',
         name: 'Имя', phone: 'Номер телефона', email: 'Электронная почта',
         interests: 'Что вам интересно?', chooseMany: 'Выберите одну или несколько тем.',
+        mobileInterests: 'Выберите интересы', mobileTitle: 'Ваши данные',
+        next: 'Далее', back: 'Назад', selected: 'Выбранные интересы', removeInterest: 'Убрать тему «{interest}»',
         business: 'Бизнес', art: 'Искусство', culture: 'Культура', science: 'Наука', wellness: 'Здоровье и благополучие', 'ai-ict': 'ИИ и технологии',
         consent: 'Я хочу получать новости и предложения OA Kyrgyz Organic по электронной почте.',
         phoneNote: 'Мы сохраним ваш номер телефона вместе с выбранными темами.',
@@ -38,6 +42,8 @@ const newsletterCopy = {
         intro: 'Атыңызды жана телефон номериңизди же электрондук почта дарегиңизди жазыңыз. Экөөнү тең көрсөтсөңүз болот.',
         name: 'Аты-жөнүңүз', phone: 'Телефон номери', email: 'Электрондук почта',
         interests: 'Сизди эмне кызыктырат?', chooseMany: 'Бир же бир нече теманы тандаңыз.',
+        mobileInterests: 'Кызыккан темаларыңызды тандаңыз', mobileTitle: 'Маалыматтарыңыз',
+        next: 'Улантуу', back: 'Артка', selected: 'Тандалган темалар', removeInterest: '«{interest}» темасын алып салуу',
         business: 'Бизнес', art: 'Искусство', culture: 'Маданият', science: 'Илим', wellness: 'Ден соолук', 'ai-ict': 'Жасалма интеллект жана технологиялар',
         consent: 'OA Kyrgyz Organic компаниясынын жаңылыктарын жана сунуштарын электрондук почта аркылуу алгым келет.',
         phoneNote: 'Телефон номериңизди сиз тандаган темалар менен бирге сактайбыз.',
@@ -102,6 +108,97 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
     const phoneNote = form.querySelector('.newsletter-phone-note');
     const button = form.querySelector('button[type="submit"]');
     const status = form.querySelector('[role="status"]');
+    const topicsPanel = form.querySelector('[data-panel="interests"]');
+    const detailsPanel = form.querySelector('[data-panel="details"]');
+    const topicsTitle = form.querySelector('#newsletterInterestsTitle');
+    const detailsTitle = form.querySelector('#newsletterTitle');
+    const next = form.querySelector('[data-next]');
+    const back = form.querySelector('[data-back]');
+    const summary = form.querySelector('[data-summary]');
+    const chips = form.querySelector('[data-chips]');
+    const narrow = window.matchMedia('(max-width: 700px)');
+    let mobileStep = 'interests';
+
+    function selectedInterests() {
+        return interests.filter(input => input.checked);
+    }
+
+    function renderChips() {
+        chips.replaceChildren();
+        for (const input of selectedInterests()) {
+            const chip = document.createElement('button');
+            const label = copy[input.value];
+            chip.type = 'button';
+            chip.dataset.interest = input.value;
+            chip.setAttribute('aria-label', copy.removeInterest.replace('{interest}', label));
+            const cross = document.createElement('span');
+            cross.setAttribute('aria-hidden', 'true');
+            cross.textContent = '×';
+            chip.append(label, cross);
+            chips.append(chip);
+        }
+    }
+
+    function showPanels(focusHeading = false) {
+        if (mobileStep === 'details' && !selectedInterests().length) mobileStep = 'interests';
+        const step = narrow.matches ? mobileStep : 'all';
+        const focused = form.contains(document.activeElement) ? document.activeElement : null;
+        form.dataset.step = step;
+        topicsPanel.hidden = step === 'details';
+        detailsPanel.hidden = step === 'interests';
+        next.hidden = step !== 'interests';
+        back.hidden = summary.hidden = step !== 'details';
+        button.hidden = step === 'interests';
+        topicsTitle.textContent = narrow.matches ? copy.mobileInterests : copy.interests;
+        detailsTitle.textContent = narrow.matches ? copy.mobileTitle : copy.title;
+        const heading = step === 'interests' ? topicsTitle : detailsTitle;
+        form.setAttribute('aria-labelledby', heading.id);
+        if (!summary.hidden) renderChips();
+        if (focusHeading || focused?.closest('[hidden]')) heading.focus();
+    }
+
+    function validateInterests() {
+        const valid = selectedInterests().length > 0;
+        interests[0].setCustomValidity(valid ? '' : copy.missingInterest);
+        if (!valid) {
+            if (topicsPanel.hidden) {
+                mobileStep = 'interests';
+                showPanels(true);
+            }
+            interests[0].reportValidity();
+        }
+        return valid;
+    }
+
+    function goToDetails() {
+        if (!validateInterests()) return;
+        status.textContent = '';
+        mobileStep = 'details';
+        showPanels(true);
+    }
+
+    next.addEventListener('click', goToDetails);
+    back.addEventListener('click', () => {
+        status.textContent = '';
+        mobileStep = 'interests';
+        showPanels(true);
+    });
+    chips.addEventListener('click', event => {
+        const chip = event.target.closest('button[data-interest]');
+        if (!chip || fields.disabled) return;
+        const index = Array.from(chips.children).indexOf(chip);
+        interests.find(input => input.value === chip.dataset.interest).checked = false;
+        status.textContent = '';
+        if (selectedInterests().length) {
+            renderChips();
+            (chips.children[index] || chips.lastElementChild).focus();
+        } else {
+            mobileStep = 'interests';
+            showPanels(true);
+            status.textContent = copy.missingInterest;
+        }
+    });
+    narrow.addEventListener('change', () => showPanels());
 
     function updateContactOptions() {
         const hasEmail = Boolean(email.value.trim());
@@ -121,7 +218,9 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
             element.textContent = copy[element.dataset.copy];
         });
         status.textContent = '';
+        for (const control of [name, phone, email, interests[0], emailConsent]) control.setCustomValidity('');
         updateContactOptions();
+        showPanels();
     }
 
     form.addEventListener('input', () => {
@@ -133,11 +232,16 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (fields.disabled) return;
+        if (narrow.matches && mobileStep === 'interests') {
+            goToDetails();
+            return;
+        }
+        if (!validateInterests()) return;
         updateContactOptions();
         const payload = {
             formVersion: 2,
             name: name.value.trim(), phone: phone.value.trim(), email: email.value.trim(),
-            interests: interests.filter(input => input.checked).map(input => input.value),
+            interests: selectedInterests().map(input => input.value),
             emailConsent: emailConsent.checked, language,
         };
         const compactPhone = payload.phone.replace(/[\s()-]/g, '');
@@ -145,7 +249,6 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
         phone.setCustomValidity(!payload.phone && !payload.email ? copy.missingContact :
             payload.phone && !/^(?:\+[1-9]\d{7,14}|(?:996|0)?[1-9]\d{8})$/.test(compactPhone) ? copy.invalidPhone : '');
         email.setCustomValidity(payload.email && (email.validity.typeMismatch || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email)) ? copy.invalidEmail : '');
-        interests[0].setCustomValidity(payload.interests.length ? '' : copy.missingInterest);
         emailConsent.setCustomValidity(payload.email && !payload.emailConsent ? copy.missingConsent : '');
         if (!form.reportValidity()) return;
 
@@ -155,7 +258,13 @@ export function setupNewsletterSignup(form, siteLanguage, subscribe) {
         try {
             await subscribe(payload);
             form.reset();
+            mobileStep = 'interests';
+            showPanels();
             status.textContent = copy.received;
+            if (narrow.matches) {
+                status.tabIndex = -1;
+                status.focus();
+            }
         } catch (error) {
             status.textContent = error.code === 'functions/invalid-argument' ? copy.invalid : copy.failed;
         } finally {
