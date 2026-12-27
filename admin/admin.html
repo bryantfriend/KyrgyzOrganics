@@ -23,9 +23,18 @@
         <input type="email" id="loginEmail" placeholder="Email" required />
         <input type="password" id="loginPwd" placeholder="Password" required />
         <button type="submit" id="loginSubmitBtn">Sign In</button>
+        <button type="button" id="studioForgot" hidden style="background:transparent;color:#175359;text-decoration:underline;box-shadow:none;margin:0;font-size:1rem;min-height:44px">Forgot password?</button>
         <p id="loginStatus" class="login-status" aria-live="polite"></p>
         <p id="loginError"></p>
       </form>
+      <form id="studioReset" hidden>
+        <p>Enter your sign-in email to get a password reset link.</p>
+        <input name="resetEmail" type="email" autocomplete="email" aria-label="Email address" placeholder="Email address" required />
+        <button type="submit">Send reset link</button>
+        <p id="studioResetStatus" role="status" style="line-height:1.5;color:#16464a"></p>
+        <button type="button" id="studioBack" style="background:transparent;color:#175359;text-decoration:underline;box-shadow:none;margin:0;font-size:1rem;min-height:44px">Back to sign in</button>
+      </form>
+      <script type="module" src="/storefront/brands/saael/password-reset.js?v=1"></script>
     </div>
   </div>
 
