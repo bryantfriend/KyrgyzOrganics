@@ -1,3 +1,4 @@
+import { canManageSaael } from '../storefront/brands/saael/permissions.js';
 import { auth, db } from '../firebase-config.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { ensureBaseCompanies, getUserProfile, login } from '../tenant-auth.js?v=3.15';
@@ -16,12 +17,13 @@ import { WhatsAppOrdersTab } from './tabs/WhatsAppOrdersTab.js?v=2';
 import { BusinessAccountsTab } from './tabs/BusinessAccountsTab.js?v=3.18';
 import { AuditTab } from './tabs/AuditTab.js';
 import { AnalyticsTab } from './tabs/AnalyticsTab.js?v=3.28';
-import { CampaignsTab } from './tabs/CampaignsTab.js?v=2.1';
+import { CampaignsTab } from './tabs/CampaignsTab.js?v=3.31';
 import { StoresTab } from './tabs/StoresTab.js?v=3.16';
+import { SaaelWebsiteTab } from './tabs/SaaelWebsiteTab.js';
 import { GamesTab } from './tabs/HamsterGameTab.js?v=2.2';
 import { getStorePublicUrl } from './storefront-link.js?v=1.0';
 
-const ADMIN_VERSION = '3.30';
+const ADMIN_VERSION = '3.31';
 const SUPER_ADMIN_ROLES = new Set(['superadmin', 'super_admin']);
 const STORE_ADMIN_ROLES = new Set(['admin', 'owner', 'manager', 'orders', 'products', 'marketing']);
 const PLATFORM_TABS = new Set(['stores', 'analytics', 'audit']);
@@ -232,7 +234,15 @@ class AdminApp {
           // Load stored selection (superadmin) or force to the user's company.
           loadSelectedCompany();
 
-          if (!hqHost) {
+          const firebasePortal = ['oa-kyrgyz-organic.web.app','oa-kyrgyz-organic.firebaseapp.com'].includes(hostname);
+          if (firebasePortal && routedCompanyId === 'saael-s') {
+            const { claims } = await user.getIdTokenResult(true);
+            if (auth.currentUser?.uid !== user.uid || this.logoutRequested) return;
+            if (!canManageSaael({uid:user.uid,claims})) {
+              throw new AdminAccessError('This account does not have SaaEl Studio access. Sign in with an authorized SaaEl or super admin account.');
+            }
+            setSelectedCompany('saael-s', { persist: false });
+          } else if (!hqHost) {
             // Store subdomains: always lock the admin to that store.
             const forcedCompanyId = hostCompanyId || companyId;
 
@@ -250,7 +260,7 @@ class AdminApp {
               throw new AdminAccessError(`This admin portal is for "${routedCompanyId}". Please log in on the correct store admin path.`);
             }
             setSelectedCompany(routedCompanyId || companyId, { persist: false });
-          } else if (!getSelectedCompanyId()) {
+          } else if (routedCompanyId || !getSelectedCompanyId()) {
             // Superadmin on HQ domain: if a store path is open, keep the context on that store.
             setSelectedCompany(routedCompanyId || COMPANY_ID, { persist: false });
           }
@@ -365,6 +375,12 @@ class AdminApp {
 
     window.addEventListener('oako:store-changed', () => {
       this.refreshHeaderContext();
+      if (this.authBootstrapInFlight) return;
+      if (getSelectedCompanyId()==='saael-s') {
+        this.openTab('website');
+        return;
+      }
+      if (this.activeTabName==='website') this.openTab('overview');
       this.loadOverview();
       Object.values(this.tabs).forEach((tab) => {
         if (typeof tab?.onStoreChanged === 'function') {
@@ -586,6 +602,7 @@ class AdminApp {
       content: 'contentForm',
       settings: 'paymentForm',
       campaigns: 'campaignForm',
+      website: 'saaelWebsiteForm',
       games: 'hg-settings'
     };
     const formId = formMap[this.activeTabName];
@@ -659,8 +676,12 @@ class AdminApp {
 
   async refreshHeaderContext() {
     const selected = getSelectedCompanyId();
+    this.mainApp.classList.toggle('sa-studio', selected==='saael-s');
+    const websiteNav = document.querySelector('[data-tab=website]');
+    if (websiteNav) websiteNav.hidden = selected !== 'saael-s';
     const store = await this.getStoreDetails(selected);
     const config = await this.getStorefrontConfig(selected);
+    if(selected!==getSelectedCompanyId())return;
     const displayName = store?.name || config?.name || this.getCompanyDisplayName(selected);
     const status = store?.launchStatus || config?.launchStatus || (store?.active === false ? 'inactive' : 'live');
     const logoUrl = store?.logoUrl || config?.logoUrl || config?.content?.logoUrl || '';
@@ -755,6 +776,8 @@ class AdminApp {
         <span class="status-dot ${id === selected ? 'selected' : ''}"></span>
       `;
       el.addEventListener('click', () => {
+        if (selected==='saael-s' && id!==selected && this.tabs.website?.dirty &&
+            !window.confirm('Discard unsaved studio changes and switch stores?')) return;
         setSelectedCompany(id);
         this.closeStoreModal();
         this.showToast(`Switched to ${store.name || id}.`, 'success');
@@ -779,6 +802,7 @@ class AdminApp {
     this.tabs['analytics'] = new AnalyticsTab();
     this.tabs['campaigns'] = new CampaignsTab();
     this.tabs['stores'] = new StoresTab();
+    this.tabs['website'] = new SaaelWebsiteTab();
     this.tabs['games'] = new GamesTab();
 
     // Listeners for Tab Switching
@@ -796,6 +820,8 @@ class AdminApp {
 
   openTab(tabName, sourceButton = null) {
     if (!tabName) return;
+    if (getSelectedCompanyId()==='saael-s') {tabName='website';sourceButton=null;}
+    if (tabName === 'website' && getSelectedCompanyId() !== 'saael-s') { this.openTab('overview'); return; }
 
     if (!this.isSuperAdmin && PLATFORM_TABS.has(tabName)) {
       this.openTab('overview');
@@ -842,10 +868,11 @@ class AdminApp {
       audit: 'Audit Logs',
       analytics: 'Analytics',
       campaigns: 'Campaigns',
+      website: 'Website',
       games: 'Games'
     };
-    document.title = `${titles[tabName] || 'Admin'} | Oako Admin`;
-    this.saveCurrentSectionBtn?.classList.toggle('is-muted', !['stores', 'products', 'categories', 'banners', 'content', 'settings', 'campaigns', 'games'].includes(tabName));
+    document.title = tabName==='website' ? 'SaaEl · Artist studio' : `${titles[tabName] || 'Admin'} | Oako Admin`;
+    this.saveCurrentSectionBtn?.classList.toggle('is-muted', !['stores', 'products', 'categories', 'banners', 'content', 'settings', 'campaigns', 'games', 'website'].includes(tabName));
   }
 
   async loadOverview() {
@@ -860,7 +887,7 @@ class AdminApp {
     // Initialize the Active Tab?
     // Find active button
     const targetTab = this.isSuperAdmin ? 'stores' : 'overview';
-    this.openTab(targetTab);
+    this.openTab(getSelectedCompanyId()==='saael-s'?'website':targetTab);
 
     // Pre-load critical data if needed?
     // Tabs handle their own init() on show().

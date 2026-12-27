@@ -15,6 +15,8 @@ let activeStoreName = 'OA Kyrgyz Organic';
 let currentUserProfile = null;
 let categoriesMap = {};
 let collectionSessionId = '';
+window.addEventListener('oako:privacy-change', () => { collectionSessionId = ''; });
+window.addEventListener('storage', () => { collectionSessionId = ''; });
 
 async function init() {
     const companyConfig = initCompanyFromLocation();
@@ -227,6 +229,7 @@ function getCollectionSessionId() {
 }
 
 async function trackCollectionEvent(actionType, actionValue, extra = {}) {
+    if (!window.OakoPrivacy?.hasAnalyticsConsent()) return;
     try {
         await addDoc(collection(db, 'storefront_events'), {
             companyId: getCurrentCompanyId(),

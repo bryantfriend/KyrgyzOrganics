@@ -38,6 +38,7 @@ export function reorderProductExternalLinksIntent(payload) {
 }
 
 export function trackProductExternalLinkClickIntent(payload) {
+    if (!window.OakoPrivacy?.hasAnalyticsConsent()) return Promise.resolve({ ok: true, tracked: false });
     return runProductExternalLinkIntent('TrackProductExternalLinkClickIntent', payload || {});
 }
 
@@ -316,6 +317,10 @@ async function processProductExternalLinkIntent(intent) {
 }
 
 async function processProductExternalLinkClick(intent) {
+    if (!window.OakoPrivacy?.hasAnalyticsConsent()) {
+        intent.context.resultData = { tracked: false };
+        return;
+    }
     var payload = intent.payload || {};
     var now = intent.context.now || new Date().toISOString();
     var campaignId = String(payload.campaignId || payload.trackingSlug || ('product:' + payload.productId));

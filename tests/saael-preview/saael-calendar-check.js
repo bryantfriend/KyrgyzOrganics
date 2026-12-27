@@ -23,7 +23,7 @@ async (page) => {
    event.preventDefault();const {createSaveSaaelSettingsIntent}=await import('/ICF/Intents/SaveSaaelSettingsIntent.js');
    const {default:pipeline}=await import('/ICF/engine/pipeline.js');
    const config={companyId:'saael-s',content:{saael:testEditor.read()}};
-   window.saveResult=await pipeline.run(createSaveSaaelSettingsIntent({actor:{id:'saikal'},config,repository:{loadIdentity:async()=>({uid:'saikal',role:'owner'}),save:async value=>sessionStorage.setItem('calendar-test-config',JSON.stringify(value))}}));
+   window.saveResult=await pipeline.run(createSaveSaaelSettingsIntent({actor:{id:'saikal'},config,repository:{loadIdentity:async()=>({uid:'saikal',claims:{role:'owner',companyId:'saael-s'}}),save:async value=>sessionStorage.setItem('calendar-test-config',JSON.stringify(value))}}));
   });
  });
  await page.getByText('Services',{exact:true}).click();

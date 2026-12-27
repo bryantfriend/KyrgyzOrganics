@@ -1,0 +1,25 @@
+.oako-privacy-links, .oako-consent { font: 400 15px/1.6 system-ui, sans-serif; }
+.oako-privacy-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 24px; padding: 24px 16px; background: #f3f5ee; color: #183d2b; }
+.oako-privacy-links a, .oako-privacy-links button, .oako-consent a { color: #183d2b; text-decoration: underline; text-underline-offset: 3px; }
+.oako-privacy-links button { border: 0; background: transparent; padding: 0; font: inherit; cursor: pointer; }
+.oako-consent { position: fixed; z-index: 10000; bottom: 18px; left: 18px; width: min(520px, calc(100% - 36px)); max-height: calc(100dvh - 36px); overflow: auto; box-sizing: border-box; padding: 24px; color: #183d2b; background: #fffdf7; border: 1px solid #bbc9b8; border-radius: 16px; box-shadow: 0 8px 36px #14331f33; }
+.oako-consent[hidden] { display: none !important; }
+.oako-consent h2 { margin: 0 0 8px; font: 650 22px/1.25 system-ui, sans-serif; color: inherit; }
+.oako-consent p { margin: 0 0 18px; }
+.oako-consent-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.oako-consent-actions button, .oako-policy button { flex: 1; padding: 12px 16px; border: 1px solid #28543a; border-radius: 8px; background: #fff; color: #183d2b; font: 600 15px/1.4 system-ui, sans-serif; cursor: pointer; }
+.oako-consent-actions button:hover, .oako-policy button:hover { background: #e9f0e3; }
+.oako-consent-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; font-size: 13px; }
+.oako-consent button:focus-visible, .oako-consent a:focus-visible, .oako-privacy-links :focus-visible, .oako-policy :focus-visible { outline: 3px solid #ad6600; outline-offset: 3px; }
+.oako-policy { margin: 0; background: #faf9f4; color: #25352b; font: 17px/1.75 system-ui, sans-serif; }
+.oako-policy header, .oako-policy main { max-width: 800px; margin: auto; padding: 28px 24px; }
+.oako-policy header { border-bottom: 1px solid #d6ded2; }
+.oako-policy header a { font-weight: 700; text-decoration: none; }
+.oako-policy a { color: #245d3a; text-underline-offset: 3px; }
+.oako-policy main h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.15; margin: 20px 0; }
+.oako-policy main h2 { font-size: 24px; line-height: 1.3; margin: 34px 0 12px; }
+.oako-policy .policy-date { color: #5f6e60; font-size: 14px; }
+.oako-policy li { margin-bottom: 10px; }
+.oako-policy table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.oako-policy th, .oako-policy td { text-align: left; border-bottom: 1px solid #d6ded2; padding: 12px 8px; vertical-align: top; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .oako-consent { padding: 18px; } .oako-consent-actions { flex-direction: column; } }

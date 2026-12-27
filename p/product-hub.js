@@ -32,6 +32,7 @@
   }
 
   function recordLocal(action, hub) {
+    if (!window.OakoPrivacy?.hasAnalyticsConsent()) return;
     try {
       const key = "product_link_hub_public_events_v1";
       const events = JSON.parse(window.localStorage.getItem(key) || "[]");

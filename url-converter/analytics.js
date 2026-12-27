@@ -119,6 +119,7 @@
   }
 
   function trackClick(payload) {
+    if (!window.OakoPrivacy?.hasAnalyticsConsent()) return Promise.resolve(false);
     const endpoint = getFirestoreEndpoint(getConfig());
     if (!endpoint) {
       return Promise.resolve(false);

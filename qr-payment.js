@@ -15,6 +15,7 @@ export function mountQrPayment(root, product) {
       <button type="button" class="qr-start">Pay by QR code</button>
       <form hidden>
         <fieldset><legend>1. Your information</legend>
+          <p>We use these details to process your payment. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a></p>
           <label>Full name<input name="customerName" autocomplete="name" maxlength="160" required></label>
           <label>Phone number<input name="customerPhone" type="tel" autocomplete="tel" maxlength="40" required></label>
           <button type="submit">Continue to payment</button>

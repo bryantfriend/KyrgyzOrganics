@@ -237,6 +237,8 @@
       .provider { transition: none; }
     }
   </style>
+  <link rel="stylesheet" href="/privacy.css">
+  <script src="/privacy-consent.js"></script>
 </head>
 <body>
   <main class="shell">
@@ -303,6 +305,7 @@
           <span>Total will be given after you contact us and delivery is confirmed.</span>
         </div>
         <form id="waCustomerForm" class="wa-customer-form">
+          <p>These details will be included in your WhatsApp order message. <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a></p>
           <div class="wa-form-grid">
             <label>Full name<input id="waCustomerName" name="name" type="text" autocomplete="name" required placeholder="Your name"></label>
             <label>Phone number<input id="waCustomerPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+996 555 123 456"></label>

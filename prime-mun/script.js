@@ -43,6 +43,7 @@ function escapeHtml(value = '') {
 }
 
 async function logEvent(actionType, actionValue = '') {
+    if (!window.OakoPrivacy?.hasAnalyticsConsent()) return;
     try {
         await addDoc(collection(db, 'campaign_events'), {
             companyId: COMPANY_ID,

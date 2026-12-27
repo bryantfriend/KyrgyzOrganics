@@ -10,7 +10,7 @@ async (page) => {
    const {createSaveSaaelSettingsIntent}=await import('/ICF/Intents/SaveSaaelSettingsIntent.js');
    const {default:pipeline}=await import('/ICF/engine/pipeline.js');
    const config={companyId:'saael-s',content:{saael:adminEditor.read()}};
-   const intent=createSaveSaaelSettingsIntent({actor:{id:'saikal'},config,repository:{loadIdentity:async()=>({uid:'saikal',role:'owner'}),save:async(value)=>{testWrites.push(value);sessionStorage.setItem('saael-test-config',JSON.stringify(value));}}});
+   const intent=createSaveSaaelSettingsIntent({actor:{id:'saikal'},config,repository:{loadIdentity:async()=>({uid:'saikal',claims:{role:'owner',companyId:'saael-s'}}),save:async(value)=>{testWrites.push(value);sessionStorage.setItem('saael-test-config',JSON.stringify(value));}}});
    window.testResult=await pipeline.run(intent);
   });
  });
@@ -18,6 +18,8 @@ async (page) => {
  await page.locator('[name=sa-motion]').uncheck();
  await page.locator('[name=sa-defaultView]').selectOption('list');
  await page.getByText('Map destinations',{exact:true}).click();
+ await page.locator('[data-map-id=library] summary').click();
+ await page.locator('[data-map-id=shop] summary').click();
  await page.locator('[data-map-id=library] [name=title]').fill('Saikal’s Library');
  await page.locator('[data-map-id=shop] [name=enabled]').uncheck();
  await page.getByText('Services',{exact:true}).click();

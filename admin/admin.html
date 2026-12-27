@@ -6,10 +6,11 @@
   <title>OA Kyrgyz Organic – Admin</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="stylesheet" href="/admin/adminStyles.css?v=3.29" />
+  <link rel="stylesheet" href="/admin/adminStyles.css?v=3.31" />
   <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
   <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
-</head>
+  <link rel="stylesheet" href="/storefront/brands/saael/studio.css" />
+<script type="importmap">{"imports":{"/storefront/brands/saael/permissions.js":"/storefront/brands/saael/permissions.js?v=studio3"}}</script></head>
 
 <body>
 
@@ -42,7 +43,7 @@
           <div class="admin-header-subtitle">
             <span id="headerStoreDomain">oako.kg</span>
             <span id="storePill">Store: kyrgyz-organics</span>
-            <span id="adminVersionPill" class="admin-version-pill">Admin v3.30</span>
+            <span id="adminVersionPill" class="admin-version-pill">Admin v3.31</span>
           </div>
         </div>
       </div>
@@ -87,6 +88,7 @@
 
       <div class="sidebar-group" data-nav-group="extra">
         <div class="sidebar-group-label">Website & Growth</div>
+        <button class="nav-btn" data-tab="website" hidden><span class="nav-icon">✎</span><span class="nav-label">Website</span></button>
         <button class="nav-btn" data-tab="banners"><span class="nav-icon">▧</span><span class="nav-label">Banners</span></button>
         <button class="nav-btn" data-tab="campaigns"><span class="nav-icon">✦</span><span class="nav-label">Campaigns</span></button>
         <button class="nav-btn" data-tab="games"><span class="nav-icon">◎</span><span class="nav-label">Games</span></button>
@@ -2068,7 +2070,7 @@
               <div class="form-row">
                 <label style="cursor:pointer; display:flex; align-items:center;">
                   <input type="checkbox" id="campActive" style="width:auto; margin-right:10px; transform: scale(1.2);" />
-                  <strong>Campaign Active (Live on Site)</strong>
+                  <strong>Enable campaign during scheduled dates</strong>
                 </label>
               </div>
               <div class="form-row" style="margin-top: 1rem;">
@@ -2078,9 +2080,14 @@
                 </div>
               </div>
               <div class="form-row">
-                <div class="form-group"><label>Start Date</label><input type="datetime-local" id="campStart" required></div>
-                <div class="form-group"><label>End Date</label><input type="datetime-local" id="campEnd" required></div>
+                <div class="form-group"><label for="campStart">Start date &amp; time</label><input type="datetime-local" id="campStart" required aria-describedby="campStartError campScheduleTimezone"><small id="campStartError" class="campaign-date-error"></small></div>
+                <div class="form-group"><label for="campEnd">End date &amp; time</label><input type="datetime-local" id="campEnd" required aria-describedby="campEndError campScheduleTimezone"><small id="campEndError" class="campaign-date-error"></small></div>
               </div>
+              <p id="campScheduleTimezone" class="campaign-schedule-hint"></p>
+              <div id="campScheduleStatus" class="campaign-schedule-status" role="status" aria-live="polite" aria-atomic="true">
+                <strong></strong><p></p>
+              </div>
+              <p class="campaign-schedule-hint">Status reflects the dates currently entered. Save to apply changes. The design preview is always shown, even outside the campaign dates.</p>
               <div class="form-row" style="margin-top: 1rem;">
                 <div class="form-group">
                   <label style="cursor:pointer; display:flex; align-items:center; gap: 10px;">
@@ -2364,7 +2371,7 @@
                </div>
             </div>
 
-            <button type="submit" class="btn-primary" style="padding: 1.25rem; font-size: 1.1rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px;">Update Live Command Center</button>
+            <button type="submit" class="btn-primary" style="padding: 1.25rem; font-size: 1.1rem; border-radius: 50px; text-transform: uppercase; letter-spacing: 1px;">Save Campaign</button>
           </form>
 
           <!-- Right: Fixed Mobile Preview -->
@@ -2417,6 +2424,7 @@
     </section>
 
     <!-- GAMES -->
+    <section id="website" class="tab-content" style="display:none;"></section>
     <section id="games" class="tab-content" style="display:none;">
       <div id="gamesRoot"></div>
     </section>
@@ -2449,7 +2457,7 @@
     <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
   </div>
 
-  <script type="module" src="/admin/admin.js?v=3.30-hamster4"></script>
+  <script type="module" src="/admin/admin.js?v=3.31-hamster4.studio2"></script>
   <script type="module">
     // One-time migration runner: only loads when explicitly requested via URL flag.
     // Example: /admin/admin.html?runCompanyIdMigration=true

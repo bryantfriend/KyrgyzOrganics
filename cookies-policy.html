@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookies &amp; Browser Storage | Oako</title>
+  <meta name="description" content="Browser storage used by Oako, optional analytics, storage durations, and how to accept or reject tracking.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/privacy.css">
+  <script src="/privacy-consent.js"></script>
+</head>
+<body class="oako-policy">
+  <header><a href="/">Oako · OA Kyrgyz Organic</a></header>
+  <main>
+    <p class="policy-date">Last updated: 13 September 2026 · English</p>
+    <h1>Cookies &amp; browser storage</h1>
+    <p>Cookies are small values a browser can send with website requests. Local storage, session storage and IndexedDB are other ways to keep information in your browser. Our storefront uses browser storage for shopping features and optional analytics. This storage can remember your activity, so we provide a choice for optional analytics.</p>
+    <h2>Your choice</h2>
+    <p>Optional analytics starts only after you select “Accept analytics”. “Reject analytics” keeps it off. You can use the store with either choice, and change your mind through “Privacy settings” at the bottom of our pages. Simply continuing to browse does not count as acceptance.</p>
+    <p><button type="button" data-privacy-settings>Manage privacy settings</button></p>
+    <h2>Storage used for requested features</h2>
+    <table>
+      <thead><tr><th scope="col">Purpose</th><th scope="col">Storage and duration</th></tr></thead>
+      <tbody>
+        <tr><td>Shopping cart and delivery-day choice</td><td>Local storage: <code>oa_kyrgyz_organic_cart_v1</code> and <code>oa_kyrgyz_organic_cart_day_v1</code>. Persists until replaced, cleared by the site or removed in your browser.</td></tr>
+        <tr><td>Language and selected store</td><td>Local storage such as <code>site_lang</code>, <code>selected_company</code> and campaign language preferences. Persists until changed or cleared.</td></tr>
+        <tr><td>Sign-in</td><td>Firebase Authentication uses browser-managed persistence, which can include local storage or IndexedDB. Authentication state can remain across visits until sign-out, invalidation or browser-data removal.</td></tr>
+        <tr><td>QR payment continuity</td><td>Session storage remembers a pending payment's order details for the relevant product, allowing the flow to continue after a reload. Cleared on completion or removal by the browser; session storage normally lasts for the tab's session.</td></tr>
+        <tr><td>Your privacy choice</td><td>Local storage: <code>oako_privacy_choice_v1</code>. Records acceptance or rejection, policy version and time. Valid for 180 days; afterward we ask again. If storage is blocked, the choice lasts only for the current page.</td></tr>
+      </tbody>
+    </table>
+    <h2>Optional analytics storage</h2>
+    <p>These entries are used only when analytics is accepted. They help count visits and interactions with collections, campaigns and product links.</p>
+    <ul>
+      <li><code>oako_storefront_session</code> and <code>pmun_sid</code>: generated visitor identifiers in local storage. Despite their names, these persist across visits until cleared or consent becomes invalid.</li>
+      <li><code>product_external_link_session_id</code> and <code>qr_analytics_session_id</code>: generated identifiers in session storage, normally lasting for the tab's session.</li>
+      <li><code>product_link_hub_public_events_v1</code>: a local list of up to 200 product-hub events, kept until cleared or consent becomes invalid.</li>
+    </ul>
+    <p>Rejecting or withdrawing consent removes these known optional entries from this browser. If consent has expired, the site removes them when it next checks the choice. Previously sent analytics records are separate from browser storage; see the <a href="/privacy-policy.html">privacy policy</a> for requests about that data.</p>
+    <h2>External services</h2>
+    <p>Firebase and providers serving fonts, images or website files receive requests needed to deliver their services. External sites or apps opened through our links, including WhatsApp, Glovo, Yandex and banking services, may use their own cookies and storage under their own policies. Our choice controls Oako's optional analytics, not those external services.</p>
+    <h2>Browser controls</h2>
+    <p>You can inspect or remove cookies and site data through your browser's privacy settings. Removing all site data may empty your cart, reset preferences or sign you out. It also removes your saved privacy choice, so we will ask again. If you do not make a choice, optional analytics remains off.</p>
+    <p>For questions, contact OA Kyrgyz Organic through our <a href="/contact.html">Contact page</a>.</p>
+  </main>
+  <footer></footer>
+</body>
+</html>

@@ -50,6 +50,8 @@ let campaignTimeline = [];
 let activeStoreName = 'OA Kyrgyz Organic';
 let activeStoreConfig = null;
 let storefrontSessionId = '';
+window.addEventListener('oako:privacy-change', () => { storefrontSessionId = ''; });
+window.addEventListener('storage', () => { storefrontSessionId = ''; });
 let currentUserProfile = null;
 let productModalReturnScrollY = 0;
 let productModalReturnTarget = null;
@@ -106,6 +108,7 @@ function getStorefrontSessionId() {
 }
 
 async function trackStoreEvent(actionType, actionValue = '', extra = {}) {
+    if (!window.OakoPrivacy?.hasAnalyticsConsent()) return;
     try {
         await addDoc(collection(db, 'storefront_events'), {
             companyId: getCurrentCompanyId(),

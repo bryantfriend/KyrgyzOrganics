@@ -3,6 +3,7 @@ import { doc, getDoc, setDoc, collection, query, where, getDocs, onSnapshot, run
 import { uploadImage } from '../utils.js';
 import { COMPANY_ID, getCurrentCompanyId, matchesCompanyId } from '../../company-config.js';
 import { getCompanyScopedId } from '../../firestore-paths.js';
+import { getCampaignSchedule, toLocalDateTime } from '../campaign-schedule.mjs';
 
 export class CampaignsTab {
   constructor() {
@@ -21,6 +22,8 @@ export class CampaignsTab {
     this.whatsappNumber = get('campWhatsapp');
     this.startDate = get('campStart');
     this.endDate = get('campEnd');
+    this.scheduleStatus = get('campScheduleStatus');
+    this.scheduleTimezone = get('campScheduleTimezone');
     this.limitEnabled = get('campLimitEnabled');
     this.maxSales = get('campMaxSales');
     this.sellOneBtn = get('campSellOneBtn');
@@ -128,6 +131,7 @@ export class CampaignsTab {
     this.bindEvents();
     this.applyCampaignJourneyDefault();
     this.updateFieldStates();
+    this.updateScheduleFeedback();
   }
 
   getCampaignCompanyId() {
@@ -191,6 +195,14 @@ export class CampaignsTab {
 
   bindEvents() {
     if(!this.form) return;
+
+    [this.startDate, this.endDate, this.isActive].filter(Boolean).forEach(input => {
+      input.addEventListener('input', () => this.updateScheduleFeedback());
+      input.addEventListener('change', () => this.updateScheduleFeedback());
+    });
+    this.form.addEventListener('invalid', () => this.updateScheduleFeedback(), true);
+    // Recheck the current time when the administrator returns to the editor.
+    window.addEventListener('focus', () => this.updateScheduleFeedback());
 
     this.form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1034,8 +1046,8 @@ export class CampaignsTab {
         if (this.btnColor) this.btnColor.value = s.btnColor || '#00c3a5';
         if (this.btnPulse) this.btnPulse.checked = s.btnPulse || false;
 
-        if (data.startDate && this.startDate) this.startDate.value = data.startDate.toDate().toISOString().slice(0, 16);
-        if (data.endDate && this.endDate) this.endDate.value = data.endDate.toDate().toISOString().slice(0, 16);
+        if (this.startDate) this.startDate.value = toLocalDateTime(data.startDate);
+        if (this.endDate) this.endDate.value = toLocalDateTime(data.endDate);
 
         this.updateFieldStates();
         this.updateLivePreview();
@@ -1046,11 +1058,36 @@ export class CampaignsTab {
     } catch (err) { console.error("Load error:", err); }
     finally {
       this.isHydratingCampaign = false;
+      this.updateScheduleFeedback();
     }
+  }
+
+  updateScheduleFeedback() {
+    const schedule = getCampaignSchedule({ start: this.startDate?.value, end: this.endDate?.value, active: this.isActive?.checked });
+    for (const [key, input] of [['start', this.startDate], ['end', this.endDate]]) {
+      if (!input) continue;
+      const error = schedule.errors[key] || '';
+      input.setCustomValidity(error);
+      input.setAttribute('aria-invalid', String(!!error));
+      const message = document.getElementById(`camp${key === 'start' ? 'Start' : 'End'}Error`);
+      if (message) message.textContent = error;
+    }
+    if (this.scheduleStatus) {
+      this.scheduleStatus.dataset.state = schedule.state;
+      this.scheduleStatus.querySelector('strong').textContent = schedule.title;
+      this.scheduleStatus.querySelector('p').textContent = schedule.message;
+    }
+    if (this.scheduleTimezone) {
+      const now = new Date();
+      this.scheduleTimezone.textContent = `Dates use your device timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}. Current local time: ${now.toLocaleString(undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' })}.`;
+    }
+    return schedule;
   }
 
   async saveCampaign() {
     if (!this.form) return;
+    this.updateScheduleFeedback();
+    if (!this.form.reportValidity()) return;
     const btn = this.form.querySelector('button[type="submit"]');
     if (!btn) return;
 
@@ -1139,7 +1176,8 @@ export class CampaignsTab {
       this.updateFieldStates();
       this.updateLivePreview();
 
-      btn.textContent = "Live Update Successful!";
+      this.updateScheduleFeedback();
+      btn.textContent = "Campaign saved";
       setTimeout(() => { btn.textContent = originalText; btn.disabled = false; }, 2000);
     } catch (err) {
       alert("Error saving: " + err.message);

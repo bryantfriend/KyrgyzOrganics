@@ -7963,3 +7963,17 @@ body.modal-open {
     justify-content: flex-end;
   }
 }
+/* Keep schedule problems beside the fields, with text as well as color. */
+.campaign-schedule-status { padding: 14px 16px; margin-top: 12px; border: 1px solid #cbd5e1; border-left-width: 4px; border-radius: 10px; background: #f8fafc; color: #334155; }
+.campaign-schedule-status p { margin: 6px 0 0; line-height: 1.5; }
+.campaign-schedule-status[data-state="invalid"], .campaign-schedule-status[data-state="ended"] { background: #fff1f2; border-color: #be123c; color: #881337; }
+.campaign-schedule-status[data-state="scheduled"] { background: #fffbeb; border-color: #b45309; color: #78350f; }
+.campaign-schedule-status[data-state="live"] { background: #ecfdf5; border-color: #047857; color: #065f46; }
+.campaign-schedule-hint { color: #475569; font-size: 0.85rem; line-height: 1.5; margin: 10px 0 0; }
+.campaign-date-error { display: block; color: #be123c; margin-top: 6px; }
+#campaignForm input[aria-invalid="true"] { border: 2px solid #be123c; }
+#campaignForm { min-width: 0; }
+@media (max-width: 700px) {
+  #campaignForm .form-row { flex-direction: column; }
+  #campaignForm input[type="datetime-local"] { min-width: 0; width: 100%; box-sizing: border-box; }
+}
