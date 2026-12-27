@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SaaEl draft preview</title><link rel="stylesheet" href="presentation.css"><style>.editing :is(h1,.sa-eyebrow,.sa-booking-card,.sa-intro-note,.sa-footer,.sa-brand):hover{outline:2px solid #864c9e;cursor:pointer}</style><body><p id="preview-note">Draft preview — changes are not published.</p><main></main><script type="importmap">{"imports":{"./calendar-data.js":"./calendar-data.js?v=board4"}}</script><script type="module">
+import {mountUniverse} from './universe.js';
+import {resolveSaaelContent} from './content.js';
+document.body.classList.add('saael-universe');
+let editing=false;
+document.addEventListener('click',event=>{
+ if(!editing||!event.isTrusted)return;
+ const el=event.target.closest('[data-destination],h1,.sa-eyebrow,.sa-intro-note,.sa-booking-card,.sa-brand,.sa-footer,[data-action],.sa-panel-body h2,.sa-panel-intro,.sa-lightbox-image,[data-artwork]');
+ if(!el)return;
+ const fields={'h1':'sa-headline','.sa-eyebrow':'sa-strapline','.sa-intro-note':'sa-welcome','.sa-brand':'sa-logoUrl','.sa-footer':'sa-footerText','.sa-panel-body h2':'title','.sa-panel-intro':'introduction','.sa-lightbox-image':'imageUrl'};
+ let key='home',field=fields[Object.keys(fields).find(s=>el.matches(s))];
+ if(el.dataset.destination)key='section-'+el.dataset.destination;
+ else if(el.closest('.sa-booking-card')||el.dataset.action==='booking'){key='labels';field='sa-bookingTitle'}
+ else if(el.dataset.action==='services')key='sessions';
+ else if(el.dataset.artwork!=null)key='paintings';
+ else if(el.closest('.sa-panel-body'))key='section-'+document.body.dataset.destination;
+ event.preventDefault();event.stopPropagation();
+ parent.postMessage({type:'studio-select',key,field},location.origin);
+},true);
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.source!==parent||event.data?.type!=='saael-preview')return;
+ editing=!!event.data.editing;
+ document.body.classList.toggle('editing',editing);
+ document.querySelector('#preview-note').textContent=editing?'Tap a heading, page or booking card to edit it.':'Draft preview — changes are not published.';
+ mountUniverse(document.body,resolveSaaelContent(event.data.content));
+ const id=editing?event.data.destination:'';
+ document.body.dataset.destination=id||'';
+ const panel=document.querySelector('.sa-dialog');
+ if(!id)panel?.close();
+ else if(/^[a-z]+$/.test(id))document.querySelector('.sa-panel-paths [data-destination="'+id+'"]')?.click();
+});
+</script></body></html>

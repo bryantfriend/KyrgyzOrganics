@@ -24,6 +24,7 @@ export function mountAvailabilityEditor(editor, content, getServices) {
  function addWindow(item) {
   var record = document.createElement('fieldset'); record.className = 'sa-admin-record';
   record.innerHTML = '<legend>Available date & time</legend><div class="sa-admin-fields"><label class="sa-admin-field"><span>Date</span><input name="date" type="date" value="' + escapeText(item.date || '') + '"></label><label class="sa-admin-field"><span>From</span><input name="start" type="time" value="' + escapeText(item.start || '') + '"></label><label class="sa-admin-field"><span>Until</span><input name="end" type="time" value="' + escapeText(item.end || '') + '"></label><label class="sa-admin-field"><span>Available for</span><select name="serviceId"><option value="' + escapeText(item.serviceId || '') + '">Loading services</option></select></label></div><button type="button" data-remove-window>Remove availability</button>';
+  if(item.weekly){record.dataset.weekly='true';record.querySelector('legend').textContent='Repeats weekly from this date';}
   windows.appendChild(record); refreshServices();
  }
  content.availability.forEach(addWindow);
@@ -37,7 +38,7 @@ export function mountAvailabilityEditor(editor, content, getServices) {
  editor.addEventListener('change', refreshServices);
  return { read: function readAvailability() {
   return Array.from(windows.children).map(function read(record) {
-   return { date: record.querySelector('[name=date]').value, start: record.querySelector('[name=start]').value, end: record.querySelector('[name=end]').value, serviceId: record.querySelector('[name=serviceId]').value };
+   return { ...(record.dataset.weekly?{weekly:true}:{}), date: record.querySelector('[name=date]').value, start: record.querySelector('[name=start]').value, end: record.querySelector('[name=end]').value, serviceId: record.querySelector('[name=serviceId]').value };
   });
  }};
 }

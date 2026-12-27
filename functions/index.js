@@ -909,3 +909,5 @@ exports.importYandexMenu = functions.https.onCall(async (request) => {
 
     throw new functions.https.HttpsError('not-found', lastError || 'Could not import this Yandex menu');
 });
+
+exports.saaelBookings = require('./saael-bookings').create(db);

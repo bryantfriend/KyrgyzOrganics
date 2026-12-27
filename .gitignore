@@ -4,3 +4,8 @@ firestore.rules
 storage.rules
 output/
 test-results/
+
+# Console-managed Firebase rules and emulator output
+database.rules.json
+*-debug.log
+.firebase/

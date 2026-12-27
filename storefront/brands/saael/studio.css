@@ -1,0 +1,203 @@
+
+#mainApp.sa-studio:not([hidden]){display:block;background:#f6f4ef;color:#243e3a;min-height:100vh;font:15px/1.5 system-ui}
+.sa-studio .tabs,.sa-studio #saveCurrentSectionBtn,.sa-studio .admin-header-subtitle,.sa-studio #headerRoleLabel,.sa-studio #headerStoreLogo,.sa-studio .tab-content:not(#website){display:none!important}
+.sa-studio .admin-header{position:static;background:#173d39;color:white;padding:18px 5%;min-height:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.sa-studio #headerStoreName{font:24px Georgia;color:#fff4d9}
+.sa-studio .admin-header-actions{display:flex;gap:8px;flex-wrap:wrap}
+.sa-studio .admin-header-actions :is(button,a){color:white;border:1px solid #ffffff55;background:transparent;padding:9px 14px;border-radius:25px;font-size:14px;width:auto}
+.sa-studio #website{max-width:1320px;margin:auto;padding:28px 4% 90px;color:#203e38}
+.sa-studio #website [hidden]{display:none!important}
+.sa-studio #website h2{font:clamp(32px,5vw,48px) Georgia;color:#173d39;margin:0}
+.sa-studio #website p{color:#576760;margin:6px 0 16px}
+.sa-studio #website #sa-website-status{color:#83451e;font-size:14px}
+.sa-studio #website button{border:1px solid #d1d8cf;background:white;color:#20403c;border-radius:10px;font:600 14px system-ui;min-height:44px;padding:10px 14px;cursor:pointer}
+.sa-studio #website button:hover{border-color:#257465}
+.sa-studio #website :is(button[type=submit],button[data-add],button[data-add-window]){background:#17584c!important;color:white!important;border-color:#17584c;box-shadow:none}
+.sa-studio #website button:disabled{opacity:.55}
+.sa-studio #website button[data-remove]{color:#a54031}
+.sa-studio .studio-tools,.sa-studio .studio-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.sa-studio .studio-tools{position:sticky;top:0;z-index:5;padding:10px 0;background:#f6f4ef}
+.sa-studio .studio-tools details{margin-left:auto;position:relative}
+.sa-studio .studio-tools summary{cursor:pointer;padding:10px}
+.sa-studio .studio-tools details div{position:absolute;right:0;background:white;padding:18px;box-shadow:0 8px 35px #19352b25;border-radius:14px;width:min(300px,80vw);display:grid;gap:12px}
+.sa-studio #website [data-editor-host]{margin-top:18px;display:grid;grid-template-columns:215px minmax(0,1fr);gap:22px;align-items:start}
+.sa-studio .studio-nav{display:grid;gap:5px;position:sticky;top:80px}
+.sa-studio #website .studio-nav button{background:transparent;border:0;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px}
+.sa-studio #website .studio-nav button[aria-pressed=true]{background:#d7e7dd!important;color:#133c32}
+.sa-studio .studio-nav small{font:14px Georgia}
+.sa-studio #website #saael-website-settings{background:white;border:1px solid #e6e2da;border-radius:20px;padding:clamp(14px,3vw,32px);margin:0;min-width:0}
+.sa-studio #website #saael-website-settings>:is(h2,p:not(:first-of-type)),.sa-studio #saael-website-settings>details>summary{display:none}
+.sa-studio #website h3{font:32px Georgia;color:#173d39;margin:0}
+.sa-studio .studio-actions a{color:#225e55}
+.sa-studio #website :is(fieldset,input,select,textarea,label,details,.sa-admin-fields>*){min-width:0;max-width:100%;box-sizing:border-box}
+.sa-studio #website :is(input,textarea,select){border-radius:8px;font-size:16px}
+.sa-studio #website :is(input[type=file],input[type=url]){width:100%;font-size:13px}
+.sa-studio #website input[type=file]::file-selector-button{background:#e2eee6;color:#17483d;border:1px solid #b8d1c2;border-radius:9px;min-height:44px;padding:8px 14px;margin-right:10px;cursor:pointer;font:600 14px system-ui}
+.sa-studio #website .sa-admin-fields{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.sa-studio #website [data-collection=artworks]{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:14px}
+.sa-studio #website .sa-admin-record{border-radius:14px;border:1px solid #dfded4;background:#fcfbf8;margin:12px 0;padding:16px;overflow-wrap:anywhere}
+.sa-studio #website legend{max-width:100%;font:21px Georgia;padding:0 6px;color:#173d39}
+.sa-studio #website [data-collection=artworks] img{width:100%;height:200px;max-width:100%!important;max-height:200px!important;background:#eeece5;border-radius:9px}
+.sa-studio #website label:has(input[type=checkbox]){flex-direction:row-reverse;justify-content:flex-end;align-items:center}
+.sa-studio #website :is(input[type=checkbox],input[type=radio]){accent-color:#17584c}
+@media(max-width:800px){
+ .sa-studio #website{padding:18px 12px 60px}
+ .sa-studio #website [data-editor-host]{grid-template-columns:minmax(0,1fr);gap:12px}
+ .sa-studio .studio-nav{position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .sa-studio #website .studio-nav button{font-size:13px;padding:6px;gap:3px;background:#ebeae3}
+ .sa-studio #website .studio-tools{gap:4px}
+ .sa-studio #website .studio-tools button,.sa-studio .studio-tools summary{font-size:13px;padding:8px}
+ .sa-studio .admin-header-actions{width:100%}
+ .sa-studio .admin-header-actions :is(button,a){font-size:13px;padding:8px}
+}
+
+
+#website [data-editor-host]{scroll-margin-top:80px}
+#website .studio-visual{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+#website:not(:has(iframe:not([hidden]))) [data-close-preview]{display:none}
+.sa-studio #website [data-editor-host][data-page=dashboard]{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.sa-studio #website [data-page=dashboard] .studio-nav{display:flex;position:static;flex-wrap:wrap;order:-1;gap:6px}
+.sa-studio #website [data-page=dashboard] .studio-nav button:is([data-page=home],[data-page=sections],[data-page=library]){display:none}
+.studio-dashboard{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(315px,1fr);gap:24px}
+.studio-dashboard main,.studio-dashboard aside,.slot-preview{min-width:0;border-radius:18px;background:#fffefa;border:1px solid #e8dfce;padding:20px}
+.studio-dashboard aside{background:#fdf7ea}
+.studio-dashboard h4,.week-board h4{font:24px Georgia;margin:20px 0 5px}
+.studio-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.sa-studio #website .studio-cards button{display:flex;padding:0;text-align:left;align-items:center;overflow:hidden;font:21px Georgia;background:#fffdf7;border:1px solid #e4d9c5;border-radius:14px}
+.studio-cards i{flex:none;width:42%;aspect-ratio:1;background:url(./assets/studio-pages.jpg);background-size:400% 200%;mask-image:linear-gradient(90deg,black 75%,transparent)}
+.studio-cards span{padding:10px;overflow-wrap:anywhere}
+.studio-cards small{display:block;margin-top:12px;font:13px system-ui;color:#4b695d}
+.studio-quick{display:none}
+.studio-map svg{width:100%;font:26px Georgia}
+.studio-map .sa-region{cursor:pointer}
+.studio-map .sa-region:hover{stroke:#735437}
+.studio-map .sa-map-subtitle{font:14px system-ui}
+.studio-map .sa-ink{fill:none;stroke:#554d40;stroke-width:1.3}
+.studio-map text{fill:#28251f;paint-order:stroke;stroke:#ffffff99;stroke-width:3px}
+.studio-map .sa-map-star{stroke:none}
+.studio-map .sa-map-star{fill:white}
+.week-line,.hour-row,.section-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0;flex-wrap:wrap}
+.week-line b{font-size:13px}
+.week-days,.week-overview,.repeat-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.sa-studio #website .week-days button,.sa-studio #website .week-overview button{padding:6px 0;font-size:12px;border:0;background:#f5f0e4}
+.week-days b,.week-days i{display:block;font:18px Georgia;margin-top:5px}
+.week-days i{font:12px system-ui;height:15px}
+.week-overview>div{position:relative;background:#fcfaf5}
+.week-overview .off-column{background:#e8e6e2;color:#62605f;font-size:12px;text-align:center}
+.sa-studio #website .week-overview button{display:block;background:transparent;width:100%;min-height:0;height:36px;border-radius:0;border-bottom:1px solid #e7e4dc}
+.sa-studio #website .week-overview button:hover{background:#fae8ba}
+.sa-studio #website .week-overview button.range{position:absolute;overflow:hidden;background:#c6e5d5;border-radius:6px;padding:0}
+.week-caption{font-size:13px;margin:10px auto}
+.week-days:has(+.week-overview),.week-overview{margin-left:42px}
+.week-overview{position:relative}.week-overview aside{position:absolute;left:-42px;font-size:12px}.week-overview aside span{display:block;height:36px}
+.sa-studio #website :is(.week-days button[aria-pressed=true],[data-do=apply],[data-do=calendar],[data-do=add]){background:#164c44;color:#fff}
+.sa-studio #website [data-do=calendar]{width:100%}
+.hour-row{border-bottom:1px solid #ddd;padding:10px 0}
+.slot-preview{padding:15px;margin:14px 0;overflow-wrap:anywhere;line-height:1.7}
+.slot-preview small{letter-spacing:.13em;color:#956d31}
+.hours-dialog{margin:auto;border:1px solid #e1d4bb;background:#fffcf7;color:#193932;padding:22px;border-radius:22px;width:min(470px,94vw);max-height:92dvh;box-sizing:border-box}
+.hours-dialog::backdrop{background:#152a28a8}
+.hours-dialog label{display:block;margin:10px 0;font-weight:600}
+.hours-dialog input:not([type=checkbox]),.hours-dialog select,.week-board input{display:block;padding:10px;border:1px solid #bdb8a9;border-radius:9px;background:white;width:100%;min-width:0;margin-top:6px;color:#183e38}
+.hours-dialog input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+.repeat-days label{display:grid;justify-items:center;font-size:13px}
+.sa-studio #website .hours-dialog .week-line label{flex:1}
+#website .week-board details>summary{cursor:pointer;padding:14px 0}
+.sa-studio #website:has(.visual-mode){max-width:1800px;display:grid!important;grid-template-columns:minmax(360px,36%) minmax(0,1fr);gap:12px}
+#website:has(.visual-mode)>:is(h2,p){grid-column:1/-1}
+.sa-studio #website .visual-mode [data-editor-host]{display:block}
+.sa-studio #website .visual-mode .studio-nav{display:flex;overflow:auto;position:static;margin:10px 0}
+.sa-studio #website .visual-mode .studio-nav button{flex:none}
+#website:has(.visual-mode) iframe{position:sticky;top:10px;height:88vh!important}
+#website iframe.phone-view{max-width:390px;margin:auto}
+@media(max-width:1000px){
+ .studio-dashboard{grid-template-columns:1fr}
+ .sa-studio #website:has(.visual-mode){display:block!important}
+ #website:has(.visual-mode) iframe{position:static;height:65vh!important}
+}
+@media(max-width:700px){
+ .studio-dashboard{gap:12px}
+ .studio-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .sa-studio #website .studio-quick button{background:#deebe1;padding:8px}
+ .studio-dashboard main,.studio-dashboard aside{padding:12px}
+ .studio-cards{gap:7px}
+ .sa-studio #website .studio-cards button{font-size:16px;min-height:75px}
+ .studio-cards span{padding:4px}
+ .studio-cards small{font-size:12px;margin-top:6px}
+ .sa-studio #website [data-page=dashboard] .studio-nav{flex-wrap:nowrap;overflow:auto}
+ .sa-studio #website [data-page=dashboard] .studio-nav button{flex:none}
+ .week-line b{font-size:12px}
+ .sa-studio #website .week-line button{padding:8px}
+ .sa-studio #website .week-overview button{font-size:10px}
+}
+
+
+.sa-studio #website button{transition:background-color .15s,color .15s}
+.sa-studio #website .week-line>input[type=date]{width:auto}
+.sa-studio #website .studio-cards button:hover{background:#fbf0db}
+@media(min-width:1001px){
+ .sa-studio #website .studio-cards i{width:38%;max-width:112px}
+ .sa-studio #website [data-page=dashboard] .studio-visual{position:absolute;right:0;top:0}
+ .sa-studio #website [data-editor-host][data-page=dashboard]{position:relative}
+ .sa-studio #website [data-page=dashboard] .studio-nav{padding-right:126px}
+}
+@media(max-width:700px){
+ .sa-studio #website .studio-map .sa-map-subtitle{display:none}
+ .sa-studio #website .studio-map .sa-map-title{font-size:32px}
+ .sa-studio #website .week-line b{font-size:11px}
+}
+
+/* Everyday controls */
+.sa-studio #website .studio-tools{row-gap:6px;background:#f6f4eff7;backdrop-filter:blur(10px);border-bottom:1px solid #dedace}
+.sa-studio #website #sa-website-status{flex:0 0 100%;font-size:13px;line-height:1.5;color:#47615b;overflow-wrap:anywhere;margin:0}
+#sa-website-status::before{content:'✧';font-size:16px;margin-right:7px}
+#sa-website-status:is([data-state=saved],[data-state=task])::before{content:'✓';display:inline-grid;place-items:center;background:#c5e6cc;color:#174a36;border-radius:50%;width:21px;height:21px}
+.sa-studio #website #sa-website-status[data-state=error]{color:#982f23}
+.sa-studio #website #sa-website-status[data-state=draft]{color:#855412}
+.sa-studio #website [data-editor-host]{scroll-margin-top:110px}
+.sa-studio #website .studio-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;grid-column:1/-1}
+.sa-studio #website .studio-quick button{display:flex;align-items:center;justify-content:flex-start;gap:14px;text-align:left;border-radius:16px;overflow:hidden;background:#fffcf5;border:1px solid #e2dbca;padding:0 10px 0 0;font:21px Georgia}
+.studio-quick i{display:block;flex:none;width:82px;height:82px;background:url(./assets/studio-pages.jpg);background-size:400% 200%;mask-image:linear-gradient(90deg,black 72%,transparent)}
+.sa-studio #website .display-choice{padding:10px 14px;cursor:pointer;background:#f4f1eb;border:1px solid #ded8cb;border-radius:12px}
+.sa-studio #website .display-choice:has(:checked){background:#e2f1e6;border-color:#9bc7ac;color:#174934}
+.sa-studio #website .display-choice input{margin:0}
+.sa-studio #website .hours-dialog .repeat-days label{position:relative;display:grid;place-items:center;min-height:44px;color:#224740;font-size:12px;cursor:pointer;border:1px solid #d5d9ce;border-radius:10px;background:white}
+.sa-studio #website .repeat-days label:has(:checked),.sa-studio #website .length-choices button[aria-pressed=true]{color:white;background:#186150;border-color:#186150}
+.sa-studio #website .repeat-days input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sa-studio #website :is(button,input,select,textarea):focus-visible,.repeat-days label:focus-within{outline:3px solid #bf883d;outline-offset:3px}
+.length-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.sa-studio #website .length-choices button{padding:4px;font-size:13px}
+.time-pills{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.time-pills span{font-size:14px;color:#184f42;border-radius:8px;background:#e2f0e9;padding:3px 8px}
+.sa-studio #website .hours-dialog .week-line:last-child{position:sticky;bottom:-22px;background:#fffcf7;padding:10px 0;margin-bottom:0}
+.sa-studio #website .hours-dialog [data-do=apply]{flex:1}
+.sa-studio #website .hours-dialog [data-do=delete]{color:#91372e}
+@media(prefers-reduced-motion:no-preference){
+ .sa-studio #website button{transition:transform .14s ease,background-color .16s ease,box-shadow .16s ease}
+ .sa-studio #website button:active:not(:disabled){transform:scale(.968)}
+ .sa-studio #website :is(.studio-cards,.studio-quick) button:hover{transform:translateY(-2px);box-shadow:0 5px 14px #705d3515}
+ .sa-studio #website :is(.hours-dialog[open],.studio-dashboard:not([hidden]),.sa-admin-record:last-child){animation:studio-enter .22s ease-out}
+ @keyframes studio-enter{from{opacity:.4;translate:0 5px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:700px){
+ .sa-studio #website .studio-quick{gap:6px}
+ .sa-studio #website .studio-quick button{display:grid;justify-items:center;justify-content:stretch;padding:0 0 10px;gap:4px;text-align:center;font:600 13px system-ui}
+ .studio-quick i{width:100%;height:54px;background-size:400% auto;mask-image:linear-gradient(black 70%,transparent)}
+ .sa-studio #website .studio-tools button,.sa-studio #website .studio-tools summary{font-size:12px;padding:6px}
+ .sa-studio #website .hours-dialog{padding:14px}
+ .sa-studio #website .hours-dialog .week-line:last-child{bottom:-14px}
+}
+.sa-studio #website .hours-dialog .repeat-days label{display:flex;justify-content:center;align-items:center;padding:0;text-align:center}
+.sa-studio #website .hours-dialog .slot-preview{margin-bottom:28px}
+.sa-studio #website .hours-dialog .week-line:last-child{border-top:1px solid #e2dbca}
+@media(max-width:360px){.sa-studio #website .hours-dialog .repeat-days label{font-size:11px}.sa-studio #website .studio-tools button{padding:4px}}
+.sa-studio #website .appointment-list h4{font:25px Georgia;margin:12px 0}
+.sa-studio #website .appointment-list a{color:#195648;font-weight:600}
+.sa-studio #website .appointment-list :is([aria-pressed=true],[data-appt=confirm]){background:#17584c;color:white}
+.sa-studio #website .appointment-list :is([data-appt=cancel],[data-appt=delete]){color:#90372e}
+.sa-studio #website .appointment-list .week-line{justify-content:flex-start}
+.sa-studio #website .appointment-list input{width:100%}
+.sa-studio #website .visit-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;margin:16px auto;max-width:510px}
+.sa-studio #website .visit-grid button{padding:3px;font-size:13px}
+.sa-studio #website .visit-grid button:not(:disabled){background:#c2eadb;color:#174838}
+.sa-studio #website .visit-grid button[aria-pressed=true]{background:#17584c;color:white}

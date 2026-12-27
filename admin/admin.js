@@ -1,3 +1,4 @@
+import { canManageSaael } from '../storefront/brands/saael/permissions.js';
 import { auth, db } from '../firebase-config.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 import { ensureBaseCompanies, getUserProfile, login } from '../tenant-auth.js?v=3.15';
@@ -93,6 +94,7 @@ class AdminAccessError extends Error {
   }
 }
 
+import { SaaelWebsiteTab } from './tabs/SaaelWebsiteTab.js?v=studio1';
 class AdminApp {
   constructor() {
     this.authScreen = document.getElementById('authScreen');
@@ -246,7 +248,15 @@ class AdminApp {
           // Load stored selection (superadmin) or force to the user's company.
           loadSelectedCompany();
 
-          if (!hqHost) {
+          const firebasePortal = ['oa-kyrgyz-organic.web.app','oa-kyrgyz-organic.firebaseapp.com'].includes(hostname);
+          if (firebasePortal && routedCompanyId === 'saael-s') {
+            const { claims } = await user.getIdTokenResult(true);
+            if (!isCurrentSession()) return;
+            if (!canManageSaael({uid:user.uid,claims})) {
+              throw new AdminAccessError('This account does not have SaaEl Studio access. Sign in with an authorized SaaEl or super admin account.');
+            }
+            setSelectedCompany('saael-s', { persist: false });
+          } else if (!hqHost) {
             // Store subdomains: always lock the admin to that store.
             const forcedCompanyId = hostCompanyId || companyId;
 
@@ -264,7 +274,7 @@ class AdminApp {
               throw new AdminAccessError(`This admin portal is for "${routedCompanyId}". Please log in on the correct store admin path.`);
             }
             setSelectedCompany(routedCompanyId || companyId, { persist: false });
-          } else if (!getSelectedCompanyId()) {
+          } else if (routedCompanyId==='saael-s' || !getSelectedCompanyId()) {
             // Superadmin on HQ domain: if a store path is open, keep the context on that store.
             setSelectedCompany(routedCompanyId || COMPANY_ID, { persist: false });
           }
@@ -783,6 +793,8 @@ class AdminApp {
         <span class="status-dot ${id === selected ? 'selected' : ''}"></span>
       `;
       el.addEventListener('click', () => {
+        if(id===getSelectedCompanyId()){this.closeStoreModal();return;}
+        if(this.tabs.website?.dirty && !confirm('Discard unsaved studio changes and switch stores?'))return;
         setSelectedCompany(id);
         this.closeStoreModal();
         this.showToast(`Switched to ${store.name || id}.`, 'success');
@@ -809,6 +821,7 @@ class AdminApp {
     this.tabs['newsletter'] = new NewsletterTab();
     this.tabs['stores'] = new StoresTab();
     this.tabs['games'] = new GamesTab();
+    this.tabs.website = new SaaelWebsiteTab();
 
     // Listeners for Tab Switching
     // Support both .tabs button and .nav-btn
@@ -826,6 +839,10 @@ class AdminApp {
   openTab(tabName, sourceButton = null) {
     if (!tabName || !this.tabsEnabled || !this.hasActiveSession()) return;
 
+    const studio=getSelectedCompanyId()==='saael-s';
+    this.mainApp.classList.toggle('sa-studio',studio);
+    if(studio){tabName='website';sourceButton=null;}
+    else if(tabName==='website'){tabName='overview';sourceButton=null;}
     if (tabName === 'newsletter' && (!this.newsletterAccess || getSelectedCompanyId() !== COMPANY_ID)) {
       this.openTab('overview');
       return;
@@ -888,7 +905,7 @@ class AdminApp {
       newsletter: 'Newsletter subscribers',
       games: 'Games'
     };
-    document.title = `${titles[tabName] || 'Admin'} | Oako Admin`;
+    document.title = tabName==="website" ? "SaaEl · Artist studio" : `${titles[tabName] || 'Admin'} | Oako Admin`;
     this.saveCurrentSectionBtn?.classList.toggle('is-muted', !['stores', 'products', 'categories', 'banners', 'content', 'settings', 'campaigns', 'games'].includes(tabName));
   }
 

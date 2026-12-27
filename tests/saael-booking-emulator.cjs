@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict'),admin=require('../functions/node_modules/firebase-admin');
+if(!process.env.FIRESTORE_EMULATOR_HOST)throw Error('Emulator only');
+admin.initializeApp({projectId:'demo-saael'});
+const db=admin.firestore(),call=require('../functions/saael-bookings').handler(db);
+const manage=(action,props={})=>call({auth:{uid:'test',token:{role:'admin',companyId:'saael-s'}},data:{action,...props}});
+(async()=>{
+ const day='2090-04-05';
+ await db.doc('storefront_configs/saael-s').set({content:{saael:{timeZone:'Asia/Bishkek',services:[{id:'a',sample:false,title:'Art',durationMinutes:60}],availability:[{date:day,start:'10:00',end:'14:00'}]}}});
+ const send=i=>call({data:{action:'request',id:'a'.repeat(35)+i,name:'Test',phone:'+1234567890',consent:true,...i===1?{date:day,time:'10:00',serviceId:'a'}:{}},rawRequest:{ip:'localhost'}});
+ await send(1);await send(1);await send(2);
+ await assert.rejects(call({data:{action:'list'}}),/owner/);
+ await assert.rejects(call({auth:{uid:'other',token:{role:'admin',companyId:'other'}},data:{action:'list'}}),/owner/);
+ const rows=await manage('list');assert.equal(rows.length,2);
+ const results=await Promise.allSettled(rows.map((r,i)=>manage('confirm',{...r,date:day,time:i?'10:30':'10:00',duration:60})));
+ assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
+ const busy=()=>call({data:{action:'busy',month:day.slice(0,7)}});
+ assert.equal((await busy())[0].ranges.length,1);
+ assert(!JSON.stringify(await busy()).includes('Test'));
+ let row=(await manage('list')).find(x=>x.status==='confirmed');
+ await manage('confirm',{...row,time:'12:00'});await assert.rejects(manage('cancel',row));
+ await manage('cancel',{...row,revision:3});assert.equal((await busy())[0].ranges.length,0);
+ await manage('delete',{...row,revision:4});assert.equal((await manage('list')).length,1);
+ console.log('PASS appointment lifecycle and concurrent confirmation');
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>db.terminate());
